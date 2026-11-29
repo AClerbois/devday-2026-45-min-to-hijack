@@ -13,4 +13,4 @@ param appSku = 'P0v3'
 param logRetentionDays = 90
 
 // Accès équipe
-param devOwnerPrincipalId = ''
+param devOwnerPrincipalId = '75d3aefe-042b-4e7a-b7b4-1dee9f4a4235'

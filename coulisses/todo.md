@@ -16,7 +16,7 @@ Revue complète du repo du 27 novembre : déroulé, docs, Bicep, pipeline, scrip
   - **Fichiers** : `src/Program.cs`, `infra/main.bicepparam`, `infra/main.bicep` (`fallbackModelCapacity`)
 
 - [x] **2. La carte 03 casse l'app si la carte 01 n'a pas été jouée avant**
-  - **Fait** : `Ai__Key` posé par le Bicep (`listKeys()`) en mode clé ; la remise à zéro n'a plus d'étape « reposer la clé ». **Reste** : vérifier au dry-run (contrôle 0.9) que l'app France répond avec sa propre clé.
+  - **Fait** : `Ai__Key` posé par le Bicep (`listKeys()`) en mode clé ; la remise à zéro n'a plus d'étape « reposer la clé ». **Vérifié au dry-run du 27 novembre (contrôle 0.9)** : l'app France utilise la clé du Foundry français et répond.
   - **Problème** : au build, l'app utilise la clé de `src/appsettings.json`, celle du Foundry **suédois**. Le Foundry français a d'autres clés : en France, l'app répond « Le modèle refuse l'authentification ».
   - **Correction** : le Bicep pose `Ai__Key` avec `listKeys()` du Foundry de la région quand `Ai__Auth = key`. La clé reste commitée dans `appsettings.json` pour l'histoire de la fuite, mais l'app utilise celle de sa région. Bonus : plus besoin de reposer la clé après chaque remise à zéro (simplifier la fin de `run.md` et `setup.md` étape 6).
   - **Fichiers** : `infra/modules/webapp.bicep`, `infra/main.bicep`, `coulisses/run.md`, `coulisses/setup.md`
@@ -32,6 +32,11 @@ Revue complète du repo du 27 novembre : déroulé, docs, Bicep, pipeline, scrip
   - **Problème** : le client Azure réessaie déjà les 429 en respectant le délai demandé par Azure (jusqu'à plusieurs dizaines de secondes). `FallbackChatClient` ne prend le relais qu'après ces tentatives : les requêtes restent bloquées, et `charge.ps1` (60 s de délai) compte des non-réponses.
   - **Correction** : aucune nouvelle tentative sur le client principal quand un repli est configuré (politique de retry à 0 dans les options du client Azure).
   - **Fichiers** : `src/ChatClients.cs`
+
+- [x] **4 bis. La France ne pouvait pas héberger l'app : quota App Service à 0**
+  - **Constat (dry-run du 27 novembre, contrôle 0.9)** : le premier déploiement en `francecentral` a échoué sur `SubscriptionIsOverQuotaForSku` : 0 instance P0v3 autorisée en France.
+  - **Fait** : quota P0v3 demandé et accordé dans la foulée, le 27 novembre (limite 10). Le deuxième déploiement est vert en 4 min 45 s (première création). L'app France répond avec la clé de **son** Foundry, ce qui clôt aussi le « reste » du point 2.
+  - **À savoir** : B1 est limité à 1 en France, ce qui suffit pour la carte 05 après la carte 03 (même plan, autre SKU). En cas de besoin, `westeurope` est un repli vérifié : P0v3, B1 et les deux modèles en DataZoneStandard. Belgium Central n'a pas Foundry ; Germany West Central et Switzerland North sont à 0 en App Service.
 
 ---
 

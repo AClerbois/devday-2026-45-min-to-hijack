@@ -230,7 +230,7 @@ Après la générale : ce qui a été trop long, ce que le public n'a pas compri
 
 | Carte | Date | Déploiement | Parade complète | Vérifications | Notes |
 |---|---|---|---|---|---|
-| 0 Plateforme | | | — | | |
+| 0 Plateforme | 27/11 | Suède 3 min 21 s · France 4 min 45 s (création) | — | 8/10 : 0.8 et 0.10 restent | Quota P0v3 France à 0, accordé le jour même ; `check-quota.ps1` corrigé (nom `gpt4.1-*`) ; piège Owner non posé |
 | 01 Clé fuitée | | | | | |
 | 02 Pas de public | | | | | |
 | 03 Région down | | | | | |
