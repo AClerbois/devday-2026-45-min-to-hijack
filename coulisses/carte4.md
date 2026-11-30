@@ -9,7 +9,7 @@ Avant tout : `$URL` → la région en cours (bloc de variables de `run.md` recha
 ```powershell
 ./coulisses/scripts/charge.ps1 $URL
 ```
-→ Terminal : les barres virent au rouge vers 20 s, verdict **PANNE**. App (écran et téléphones) : la jauge passe au rouge, **⚠ MODÈLE SATURÉ · xx % d'échecs**.
+→ 10 questions par seconde pendant 40 s. Terminal : vert quelques secondes, puis rouge à partir de ~6 s, verdict **PANNE** (dry-run : 285 sur 400). App (écran et téléphones) : la jauge passe au rouge vers 8 s, **⚠ MODÈLE SATURÉ**, jusqu'à 83 % d'échecs. Les téléphones affichent « Quota du modèle épuisé ».
 
 ## Parade
 

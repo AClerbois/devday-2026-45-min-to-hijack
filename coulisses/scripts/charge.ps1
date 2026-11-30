@@ -3,17 +3,17 @@
 # Avant la parade : des barres rouges (429 « Quota du modèle épuisé »).
 # Après la parade (modèle de repli) : que du vert.
 #
-# usage : ./coulisses/scripts/charge.ps1 $URL [-PerSecond 5] [-Seconds 30] [-TimeoutSec 20] [-Question "..."]
+# usage : ./coulisses/scripts/charge.ps1 $URL [-PerSecond 10] [-Seconds 40] [-TimeoutSec 20] [-Question "..."]
 #
-# 5 questions par seconde = 300 par minute : au-dessus des 100 du modèle principal (capacité 100),
-# en dessous des 500 du repli (capacité 500). Réglé au dry-run du 30/11.
+# 10 questions par seconde : le principal (100 000 tokens/min, ~150 questions/min) tient ~15 s puis cède ;
+# le repli (500 000 tokens/min) absorbe tout. Réglé au dry-run du 30/11.
 # Un seul HttpClient : un runspace par requête plafonnait vers 95 requêtes par minute.
 # Sans en-tête X-User : l'app ne limite jamais ces requêtes, seul le quota du modèle compte.
 param(
     [Parameter(Mandatory, Position = 0, HelpMessage = "URL de l'app, ex. https://app-devday-chaos-swedencentral.azurewebsites.net")]
     [string]$Url,
-    [int]$PerSecond = 5,
-    [int]$Seconds = 30,
+    [int]$PerSecond = 10,
+    [int]$Seconds = 40,
     [int]$TimeoutSec = 20,
     [string]$Question = 'Résume le programme du DevDay en trois phrases.'
 )
