@@ -118,8 +118,9 @@ Invoke-RestMethod -Method Post "$URL/api/chat" -ContentType 'application/json' -
 ## Carte 03 · La région Azure est down
 
 ```powershell
-# Panne simulée, annoncée comme telle
-az webapp stop -g $RG -n $APP
+# Panne simulée, annoncée comme telle. Noms en dur : si les variables pointent déjà sur la France
+# (carte rejouée en répétition), $RG/$APP arrêteraient la France et le test de fumée échouerait
+az webapp stop -g rg-devday-2026-devsecops-talk-swedencentral -n app-devday-chaos-swedencentral
 
 # Bascule : la France devient la région par défaut, le pipeline y pousse l'état courant
 gh variable set LOCATION --body francecentral

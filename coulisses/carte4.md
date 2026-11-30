@@ -1,0 +1,42 @@
+# Carte 04 · Quota du modèle épuisé
+
+Mène : **Adrien** · Vote : **B, repli et limite de débit** · Parade ≤ 5 min
+
+## La panne
+
+```powershell
+./coulisses/scripts/charge.ps1 $URL
+```
+→ « x » rouges à partir de ~20 s. Portail : Application Insights montre les 429 de Foundry.
+
+## Parade
+
+`infra/main.bicepparam`, ajouter :
+```bicep
+param fallbackModelName = 'gpt-4.1-nano'
+param fallbackModelVersion = '2025-04-14'
+```
+```powershell
+git commit -am "carte 04 : modèle de repli" && git push && gh run watch
+```
+⏱ noter la durée du run (dry-run : 4,2 min).
+
+## Preuve
+
+```powershell
+./coulisses/scripts/charge.ps1 $URL      # → que des 200
+```
+→ Bandeau : **Secours : gpt-4.1-nano** · **Limite : 5 / min**.
+
+## À dire
+
+- « Ne jamais limiter par adresse IP : toute la salle partage celle du Wi-Fi. »
+- **Leçon** : « Un modèle IA est une dépendance comme une autre : elle sature, elle tombe, elle se facture. »
+
+## Retour à `etat-build`
+
+```powershell
+git checkout etat-build -- infra/main.bicepparam
+git commit -am "retour etat-build" && git push && gh run watch
+az cognitiveservices account deployment delete -g $RG -n $FDY --deployment-name gpt-4.1-nano
+```
