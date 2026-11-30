@@ -62,6 +62,10 @@ param enablePromptShields bool = false
 @description('Carte 07, PIÈGE du build : object id d\'un humain qui reçoit Owner sur le groupe de ressources. Vide = rien.')
 param devOwnerPrincipalId string = ''
 
+// ---------------------------------------------------------------- carte 02 · la preuve
+@description('Carte 02 : object id d\'un présentateur autorisé à interroger le modèle depuis son portable (jeton Entra). Foundry vérifie l\'identité avant le réseau : sans ce rôle, on ne voit jamais le 403 « public access is disabled ». Vide = rien.')
+param demoUserPrincipalId string = ''
+
 // ---------------------------------------------------------------- carte 08 · CVE zero-day
 @description('Carte 08 : interrupteurs de fonctionnalités, injectés en app settings Features__<nom>.')
 param featureFlags object = {
@@ -161,6 +165,26 @@ resource devOwner 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (!em
     principalId: devOwnerPrincipalId
     principalType: 'User'
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', ownerRoleId)
+  }
+}
+
+// ---------------------------------------------------------------- carte 02 · la preuve depuis le portable
+var openAiUserRoleId = '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd'   // Cognitive Services OpenAI User
+
+resource foundryAccount 'Microsoft.CognitiveServices/accounts@2025-06-01' existing = {
+  name: foundryName
+}
+
+resource demoUser 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (!empty(demoUserPrincipalId)) {
+  name: guid(foundryName, demoUserPrincipalId, openAiUserRoleId)
+  scope: foundryAccount
+  dependsOn: [
+    foundry
+  ]
+  properties: {
+    principalId: demoUserPrincipalId
+    principalType: 'User'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', openAiUserRoleId)
   }
 }
 

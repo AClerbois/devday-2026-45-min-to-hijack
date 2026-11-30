@@ -95,7 +95,7 @@ Pour revenir à `etat-build` entre deux cartes sans tout remettre à zéro : ann
 |---|---|
 | `az cognitiveservices account show -g $RG -n $FDY --query properties.publicNetworkAccess` | `Disabled` |
 | `az network private-endpoint list -g $RG --query "[].{nom:name, etat:privateLinkServiceConnections[0].privateLinkServiceConnectionState.status}" -o table` | `Approved` |
-| Le `curl.exe` direct vers Foundry de `run.md` | `403` (« public access is disabled ») |
+| `Ask-Foundry` de `carte2.md` (jeton Entra du présentateur) | Avant : le modèle répond. Après : `403` (« public access is disabled »). Un `curl` sans authentification renvoie 401 dans les deux cas |
 | `Ask-App "test"` | L'app répond : elle passe par le VNet |
 | Un `az` du pipeline après la carte (push vide) | Le pipeline déploie toujours |
 

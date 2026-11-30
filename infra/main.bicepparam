@@ -16,6 +16,8 @@ param logRetentionDays = 90
 
 // Accès équipe
 param devOwnerPrincipalId = '75d3aefe-042b-4e7a-b7b4-1dee9f4a4235'
+// Carte 02 : Christophe interroge le modèle depuis son portable (avant : il répond ; après : 403)
+param demoUserPrincipalId = 'd384d044-1103-44af-a665-4fb28fc2a03a'
 
 // carte 01
 param useManagedIdentity = true

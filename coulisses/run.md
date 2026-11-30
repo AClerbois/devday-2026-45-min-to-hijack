@@ -104,12 +104,9 @@ git commit -am "carte 02 : Foundry en privé" && git push && gh run watch
 
 Le Bicep déploie le VNet, le private endpoint, les 3 zones DNS privées, intègre la Web App au VNet et coupe l'accès public de Foundry.
 
-**Preuve** : depuis le portable, Foundry ne répond plus (le code passe de 401 à 403, « public access is disabled ») ; l'app, elle, répond.
+**Preuve** : depuis le portable, avec le jeton Entra du présentateur, le modèle répond avant la carte, puis renvoie 403 « public access is disabled » ; l'app, elle, répond toujours. La fonction `Ask-Foundry` est dans `carte2.md`.
 
-```powershell
-curl.exe -s -w "\n%{http_code}\n" "https://$FDY.openai.azure.com/openai/models?api-version=2024-10-21"
-Invoke-RestMethod -Method Post "$URL/api/chat" -ContentType 'application/json' -Body '{"question":"Où a lieu le DevDay ?"}'
-```
+Un `curl` sans authentification ne prouve rien : Foundry vérifie l'identité **avant** le réseau, et renvoie 401 avant comme après. D'où le rôle « Cognitive Services OpenAI User » du présentateur, posé au build (`demoUserPrincipalId`).
 
 **À dire** : le pipeline déploie toujours, car le plan de contrôle Azure reste joignable. Seul le plan de données passe en privé.
 
