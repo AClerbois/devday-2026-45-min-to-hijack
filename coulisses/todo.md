@@ -78,10 +78,9 @@ Revue complète du repo du 27 novembre : déroulé, docs, Bicep, pipeline, scrip
   - **À faire** : poser le tag une fois le piège de la carte 07 en place (point 9 quater), et le pousser.
   - **Qui** : Christophe
 
-- [ ] **9 quater. Le piège de la carte 07 n'est pas posé, et la carte ne peut pas marcher en l'état**
-  - **Problème** : `devOwnerPrincipalId = ''` dans `main.bicepparam` : personne n'est Owner sur le groupe de ressources (contrôle 0.8 rouge). Et surtout, Adrien et Christophe sont **Owner de la souscription** : même après la parade, Adrien reste Owner par héritage, donc la vérification « Adrien n'est plus Owner » échouera.
-  - **À faire** : décider qui joue « Adrien » dans la carte. Par exemple, un compte de démo dédié, sans droit sur la souscription, dont l'object id va dans `devOwnerPrincipalId`.
-  - **Qui** : Christophe et Adrien
+- [x] **9 quater. Le piège de la carte 07 n'était pas posé, et la carte ne pouvait pas marcher en l'état**
+  - **Problème** : `devOwnerPrincipalId` était vide (contrôle 0.8 rouge). Et Adrien est aussi **Owner de la souscription** : avec `--include-inherited`, il ne disparaît jamais de la liste.
+  - **Fait** : l'object id d'Adrien est posé dans `main.bicepparam`, et Adrien est Owner du groupe de ressources. La carte 07 liste les droits **sans** `--include-inherited` (`run.md`, `dry-run.md`), et retire l'Owner par object id.
 
 - [ ] **10. Le verrou de la carte 08 peut casser le build en direct**
   - **Problème** : `NuGetAuditMode all` avec NU1901 à NU1904 en erreurs bloque sur **n'importe quel** package vulnérable, y compris les packages en préversion.

@@ -214,14 +214,15 @@ git commit -am "carte 06 : défense en couches" && git push && gh run watch
 Pas de changement Bicep : **vider `devOwnerPrincipalId` ne retire pas l'Owner**. Azure ne supprime pas ce qu'on retire d'un template en mode incrémental. Point à faire relever par Mario.
 
 ```powershell
-# Qui a accès à quoi ?
-az role assignment list -g $RG --include-inherited -o table
+# Qui a accès à quoi ? Sans --include-inherited : seulement les droits posés sur le groupe de ressources
+# (Adrien est aussi Owner de la souscription, hors du jeu : avec l'héritage, il ne disparaîtrait jamais)
+az role assignment list -g $RG -o table
 
-# Retirer l'Owner permanent d'Adrien
-az role assignment delete --assignee <upn-adrien> --role Owner -g $RG
+# Retirer l'Owner permanent d'Adrien (son object id : un UPN d'invité #EXT# est trop long à taper sur scène)
+az role assignment delete --assignee 75d3aefe-042b-4e7a-b7b4-1dee9f4a4235 --role Owner -g $RG
 
 # La preuve pour l'auditeur
-az role assignment list -g $RG --include-inherited -o json > audit-acces.json
+az role assignment list -g $RG -o json > audit-acces.json
 az monitor activity-log list -g $RG --offset 1h `
   --query "[].{qui:caller, quoi:operationName.localizedValue}" -o table
 ```

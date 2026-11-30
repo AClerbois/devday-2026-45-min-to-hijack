@@ -152,7 +152,7 @@ Préparer la liste des attaques à projeter, et vérifier qu'aucune réponse n'e
 
 | Étape | Vérification | Attendu |
 |---|---|---|
-| Avant | `az role assignment list -g $RG --include-inherited -o table` | Adrien Owner permanent |
+| Avant | `az role assignment list -g $RG -o table` (sans `--include-inherited` : Adrien est aussi Owner de la souscription) | Adrien Owner permanent |
 | Parade | Commandes de `run.md` | `audit-acces.json` créé, le journal d'activité lisible à l'écran |
 | Après | La même liste | Adrien n'est plus Owner |
 | Après | Push avec `devOwnerPrincipalId = ''` | Adrien **ne revient pas** |
@@ -230,7 +230,7 @@ Après la générale : ce qui a été trop long, ce que le public n'a pas compri
 
 | Carte | Date | Déploiement | Parade complète | Vérifications | Notes |
 |---|---|---|---|---|---|
-| 0 Plateforme | 27/11 | Suède 3 min 21 s · France 4 min 45 s (création) | — | 8/10 : 0.8 et 0.10 restent | Quota P0v3 France à 0, accordé le jour même ; `check-quota.ps1` corrigé (nom `gpt4.1-*`) ; piège Owner non posé |
+| 0 Plateforme | 27/11 | Suède 3 min 21 s · France 4 min 45 s (création) | — | 9/10 : 0.10 reste | Quota P0v3 France à 0, accordé le jour même ; `check-quota.ps1` corrigé (nom `gpt4.1-*`) ; piège Owner posé (Adrien, aussi Owner de la souscription par ailleurs) ; NU1903 Newtonsoft visible dans les logs du pipeline |
 | 01 Clé fuitée | | | | | |
 | 02 Pas de public | | | | | |
 | 03 Région down | | | | | |
