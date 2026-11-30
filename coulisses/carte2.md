@@ -2,6 +2,8 @@
 
 Mène : **Mario contre Adrien** · Vote : **ni A ni B, Foundry privé, front public** · Parade ≤ 5 min
 
+Avant tout : `$URL` → la région en cours (bloc de variables de `run.md` rechargé).
+
 ⚠ Déploiement lent (private endpoint, DNS) : lancer le push **dès la fin du vote**.
 
 ## Parade

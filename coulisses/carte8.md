@@ -2,6 +2,8 @@
 
 Mène : **Mario**, Adrien au clavier · Vote : **ni A ni B, on mesure et on mitige** · Parade ≤ 5 min · **Un seul push**
 
+Avant tout : `$URL` → la région en cours (bloc de variables de `run.md` rechargé).
+
 ⚠ Il faut `dotnet` sur la machine.
 
 ## 1. Sommes-nous touchés ? (30 s)

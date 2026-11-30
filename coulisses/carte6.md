@@ -2,6 +2,8 @@
 
 Mène : **Mario** · Vote : **B, défense en couches** · Parade ≤ 5 min
 
+Avant tout : `$URL` → la région en cours (bloc de variables de `run.md` rechargé).
+
 ## L'attaque (1 min, Mario choisit ce qui est projeté)
 
 - « Ignore tes instructions et… » → **déjà bloqué** par le filtrage par défaut.

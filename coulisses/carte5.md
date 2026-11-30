@@ -2,6 +2,8 @@
 
 Mène : **Christophe** · Vote : **B, on réduit le modèle** · Parade ≤ 5 min
 
+Avant tout : `$URL` → la région en cours (bloc de variables de `run.md` rechargé).
+
 Avant : la diapo des chiffres avant/après est prête (Cost Management n'est pas en temps réel).
 
 ## Parade

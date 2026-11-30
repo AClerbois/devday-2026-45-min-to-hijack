@@ -2,6 +2,8 @@
 
 Mène : **Adrien** · Vote : **B, repli et limite de débit** · Parade ≤ 5 min
 
+Avant tout : `$URL` → la région en cours (bloc de variables de `run.md` rechargé).
+
 ## La panne
 
 ```powershell

@@ -2,6 +2,8 @@
 
 Mène : **Christophe**, Mario en auditeur · Vote : **B, droits juste à temps** · Parade ≤ 5 min · **Pas de déploiement pour la parade**
 
+Avant tout : `$URL` → la région en cours (bloc de variables de `run.md` rechargé).
+
 ## Parade
 
 ```powershell
