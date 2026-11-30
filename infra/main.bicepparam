@@ -20,3 +20,7 @@ param devOwnerPrincipalId = '75d3aefe-042b-4e7a-b7b4-1dee9f4a4235'
 // carte 01
 param useManagedIdentity = true
 param disableLocalAuth = true
+
+// carte 02
+param enablePrivate = true
+
