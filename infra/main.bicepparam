@@ -1,7 +1,9 @@
 using './main.bicep'
 
-// La région vient du pipeline (variable GitHub LOCATION)
-param location = readEnvironmentVariable('AZ_LOCATION', 'swedencentral')
+// Région de l'app. Carte 03 : la changer ici, commit, push.
+var region = 'swedencentral'
+// Le pipeline peut la forcer pour un run (J-1 : gh workflow run deploy -f location=francecentral)
+param location = readEnvironmentVariable('AZ_LOCATION', region)
 
 // Modèle
 param modelName = 'gpt-4.1-mini'

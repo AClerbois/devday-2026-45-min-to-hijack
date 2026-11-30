@@ -40,7 +40,7 @@ On **ajoute** la ligne de la carte dans `main.bicepparam`, puis commit et push. 
 |---|---|---|---|
 | **01** Clé fuitée | Un seul push : `useManagedIdentity = true` et `disableLocalAuth = true` | `Ai__Auth=identity`, clés refusées sur Foundry | Retirer la clé de `appsettings.json` dans le même commit. Régénérer les clés en CLI pendant le déploiement (voir piège 2). |
 | **02** RSSI : pas de public | `enablePrivate = true` | VNet, private endpoint, 3 zones DNS, Web App intégrée au VNet, accès public de Foundry coupé | Preuve : un appel direct à Foundry depuis le portable est refusé, l'app répond. |
-| **03** Région down | rien | La France est prête depuis la veille (*warm standby*) : le pipeline y pousse l'état courant | `gh variable set LOCATION --body francecentral` puis `gh workflow run deploy` (voir piège 9) |
+| **03** Région down | rien | La France est prête depuis la veille (*warm standby*) : le pipeline y pousse l'état courant | `var region = 'francecentral'` dans `infra/main.bicepparam`, commit, push (voir piège 9) |
 | **04** Quota épuisé | `fallbackModelName` + `fallbackModelVersion` | Second déploiement de modèle, `Ai__FallbackModel` et `Features__RateLimit=true` | Rien : le code du repli et de la limite est livré au build, éteint. |
 | **05** Budget ÷ 2 | `appSku = 'B1'`, `logRetentionDays = 30`, `budgetAmount`, `budgetEmails` | Plan réduit, rétention réduite, budget avec alertes à 80 % réel et 100 % prévu | Chiffres avant/après sur une diapo. |
 | **06** Injection de prompt | `enablePromptShields = true` | Politique de filtrage stricte, et `Features__PromptGuard=true` | Rien : prompt cadré et filtre de sortie livrés au build, éteints. |

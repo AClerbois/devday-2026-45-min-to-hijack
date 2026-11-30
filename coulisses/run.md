@@ -18,8 +18,8 @@ Ouvrir dans des onglets : l'app, le repo GitHub (onglet Actions), le portail Fou
 Garder sous la main ces variables, utilisées par toutes les cartes :
 
 ```powershell
-$LOCATION = gh variable get LOCATION 2>$null
-if (-not $LOCATION) { $LOCATION = 'swedencentral' }   # même repli que le pipeline
+# La région est dans le code (carte 03) : « var region » de infra/main.bicepparam, comme le lit le pipeline
+$LOCATION = (Select-String -Path infra/main.bicepparam -Pattern "^var region = '([a-z0-9]+)'").Matches.Groups[1].Value
 $RG  = "rg-devday-2026-devsecops-talk-$LOCATION"
 $APP = az webapp list -g $RG --query "[0].name" -o tsv
 $FDY = az cognitiveservices account list -g $RG --query "[0].name" -o tsv
@@ -121,10 +121,16 @@ Invoke-RestMethod -Method Post "$URL/api/chat" -ContentType 'application/json' -
 # Panne simulée, annoncée comme telle. Noms en dur : si les variables pointent déjà sur la France
 # (carte rejouée en répétition), $RG/$APP arrêteraient la France et le test de fumée échouerait
 az webapp stop -g rg-devday-2026-devsecops-talk-swedencentral -n app-devday-chaos-swedencentral
+```
 
-# Bascule : la France devient la région par défaut, le pipeline y pousse l'état courant
-gh variable set LOCATION --body francecentral
-gh workflow run deploy; Start-Sleep 5; gh run watch
+Bascule **dans le code** : dans `infra/main.bicepparam`, changer la région.
+
+```bicep
+var region = 'francecentral'
+```
+
+```powershell
+git commit -am "carte 03 : bascule en France" && git push && gh run watch
 ```
 
 La France est **prête depuis la veille** (*warm standby*, déployée avec l'état du build). Le pipeline n'y pousse que ce qui a changé depuis : les parades déjà jouées (identité managée, réseau privé…) s'appliquent avec le reste. C'est ce qui fait tenir la carte dans les 5 minutes, et le rôle de l'identité managée y existe déjà : pas d'attente de propagation des droits si la carte 01 est passée.
@@ -327,8 +333,7 @@ az group delete -n rg-devday-2026-devsecops-talk-francecentral --yes
 az cognitiveservices account list-deleted -o table
 az cognitiveservices account purge -g <rg> -n <nom-foundry> -l <région>
 
-# Revenir à la région et au code du build
-gh variable set LOCATION --body swedencentral
+# Revenir au code du build (la région, « var region » dans main.bicepparam, revient avec)
 git switch main
 git reset --hard etat-build
 git push --force origin main      # relance le pipeline : la Suède est recréée

@@ -1,10 +1,13 @@
 name: deploy
 
 on:
+  # Seulement si l'app, l'infra ou le pipeline changent : un commit de doc ne redéploie rien
   push:
     branches: [ main ]
+    paths: [ 'src/**', 'infra/**', '.github/workflows/**' ]
   pull_request:
     branches: [ main ]
+    paths: [ 'src/**', 'infra/**', '.github/workflows/**' ]
   workflow_dispatch:
     inputs:
       location:
@@ -21,8 +24,10 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  AZ_LOCATION: ${{ inputs.location || vars.LOCATION || 'swedencentral' }}
   DOTNET_VERSION: '11.0.x'   # composants Blazor AI : .NET 11 minimum
+  # La région : « var region » dans infra/main.bicepparam (carte 03 : on la change là, commit, push).
+  # -f location=… la force pour un run (pré-déploiement de la France à J-1). Lue par l'étape « Région ».
+  INPUT_LOCATION: ${{ inputs.location }}
 
 jobs:
   # ------------------------------------------------------------ à chaque PR et chaque push
@@ -64,6 +69,12 @@ jobs:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Région
+        run: |
+          LOC="${INPUT_LOCATION:-$(sed -n "s/^var region = '\([a-z0-9]*\)'.*/\1/p" infra/main.bicepparam)}"
+          [ -n "$LOC" ] || { echo "::error::« var region = '…' » introuvable dans infra/main.bicepparam"; exit 1; }
+          echo "AZ_LOCATION=$LOC" >> "$GITHUB_ENV"
+          echo "Région : $LOC"
       - name: What-if
         run: |
           az deployment group what-if \
@@ -84,6 +95,13 @@ jobs:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Région
+        run: |
+          LOC="${INPUT_LOCATION:-$(sed -n "s/^var region = '\([a-z0-9]*\)'.*/\1/p" infra/main.bicepparam)}"
+          [ -n "$LOC" ] || { echo "::error::« var region = '…' » introuvable dans infra/main.bicepparam"; exit 1; }
+          echo "AZ_LOCATION=$LOC" >> "$GITHUB_ENV"
+          echo "Région : $LOC"
 
       - name: Infra (Bicep)
         id: infra

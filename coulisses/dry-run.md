@@ -107,12 +107,12 @@ Pour revenir à `etat-build` entre deux cartes sans tout remettre à zéro : ann
 |---|---|
 | Avant | La France est prête (contrôle 0.9) |
 | Après `az webapp stop` | L'app Suède ne répond plus |
-| `gh variable get LOCATION` | `francecentral` |
+| Le run de la carte : étape « Région » | `Région : francecentral` |
 | Variables rechargées, `$URL` | `https://app-devday-chaos-francecentral.azurewebsites.net` |
 | QR code France, 3 téléphones | L'app s'ouvre, le bandeau affiche la France |
 | `Show-Reglages` | Mêmes interrupteurs qu'en Suède avant la panne |
 
-À noter : **durée du déploiement vers la France**. Elle doit tenir dans les 5 minutes puisque la France est prête ; si elle dépasse, chercher quelle ressource est recréée. **Hors Bicep à défaire** : `gh variable set LOCATION --body swedencentral`, redémarrer l'app Suède (`az webapp start`). La France reste en place si une autre carte 03 suit, sinon la supprimer (crédit).
+À noter : **durée du déploiement vers la France**. Elle doit tenir dans les 5 minutes puisque la France est prête ; si elle dépasse, chercher quelle ressource est recréée. **Hors Bicep à défaire** : redémarrer l'app Suède (`az webapp start`), puis remettre `var region = 'swedencentral'` (`git checkout etat-build -- infra/main.bicepparam`) et pousser. La France reste en place si une autre carte 03 suit, sinon la supprimer (crédit).
 
 ### Carte 04 · Quota épuisé
 

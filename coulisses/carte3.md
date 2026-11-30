@@ -2,17 +2,23 @@
 
 Mène : **Christophe** · Vote : **B, on redéploie ailleurs** · Parade ≤ 5 min
 
-Avant : la France tourne, `gh variable get LOCATION` → `swedencentral`.
+Avant : la France tourne. Dans `infra/main.bicepparam` : `var region = 'swedencentral'`.
 
 ## Parade
 
 ```powershell
-# Noms en dur : la panne vise toujours la Suède, même si les variables pointent déjà sur la France
 az webapp stop -g rg-devday-2026-devsecops-talk-swedencentral -n app-devday-chaos-swedencentral
-gh variable set LOCATION --body francecentral
-gh workflow run deploy; Start-Sleep 5; gh run watch
 ```
-→ Suède hors ligne, run vert. ⏱ noter la durée.
+→ Suède hors ligne.
+
+`infra/main.bicepparam`, changer **une ligne** (la projeter) :
+```bicep
+var region = 'francecentral'
+```
+```powershell
+git commit -am "carte 03 : bascule en France" && git push && gh run watch
+```
+→ Run vert, étape « Région : francecentral ». ⏱ noter la durée.
 
 ## Preuve
 
@@ -32,7 +38,8 @@ Ask-App "Où a lieu le DevDay ?"
 ## Retour à `etat-build`
 
 ```powershell
-gh variable set LOCATION --body swedencentral
 az webapp start -g rg-devday-2026-devsecops-talk-swedencentral -n app-devday-chaos-swedencentral
+git checkout etat-build -- infra/main.bicepparam
+git commit -am "retour etat-build" && git push && gh run watch
 ```
-Relancer le bloc de variables. ⚠ Tant que `LOCATION` vaut `francecentral`, chaque push part en France.
+Relancer le bloc de variables. ⚠ Tant que la région vaut `francecentral`, chaque push part en France.

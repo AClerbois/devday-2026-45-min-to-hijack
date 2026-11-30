@@ -3,7 +3,7 @@
 # Crée l'identité du pipeline GitHub Actions (OIDC, sans secret) et ses droits.
 #
 # usage : ./coulisses/scripts/setup-oidc.ps1 <owner/repo> <subscription-id> [-AppId <appId>]
-# Relançable : ce qui existe déjà (application, credentials, rôles, LOCATION) est réutilisé, pas recréé.
+# Relançable : ce qui existe déjà (application, credentials, rôles) est réutilisé, pas recréé.
 param(
     [Parameter(Mandatory, Position = 0, HelpMessage = 'owner/repo')]
     [string]$Repo,
@@ -76,12 +76,10 @@ foreach ($role in 'Contributor', 'Role Based Access Control Administrator') {
         --role $role --scope "/subscriptions/$Sub" -o none
 }
 
-# Secrets et variable du repo (identifiants publics, aucun mot de passe)
+# Secrets du repo (identifiants publics, aucun mot de passe). La région n'est pas une variable :
+# elle est dans infra/main.bicepparam (« var region »).
 gh secret set AZURE_CLIENT_ID       --repo $Repo --body $AppId
 gh secret set AZURE_TENANT_ID       --repo $Repo --body $Tenant
 gh secret set AZURE_SUBSCRIPTION_ID --repo $Repo --body $Sub
-# Ne pas écraser LOCATION s'il existe : la carte 03 a pu le passer à francecentral
-$names = @(gh variable list --repo $Repo --json name --jq '.[].name')
-if ('LOCATION' -notin $names) { gh variable set LOCATION --repo $Repo --body 'swedencentral' }
 
 Write-Host "OK. Créez l'environnement « demo » dans Settings > Environments du repo, sans reviewer obligatoire."

@@ -131,7 +131,7 @@ Le script :
 - crée l'inscription d'application `gh-devday-chaos` et son principal de service ;
 - l'autorise à se connecter depuis l'environnement GitHub `demo` et depuis les PR de ce repo ;
 - lui donne **Contributor** et **Role Based Access Control Administrator** sur la souscription ;
-- remplit les secrets `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` et la variable `LOCATION`.
+- remplit les secrets `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. La région n'est pas une variable GitHub : elle est dans `infra/main.bicepparam` (`var region`).
 
 Créer ensuite l'environnement `demo` (sans reviewer obligatoire, sinon chaque déploiement attend une approbation) :
 

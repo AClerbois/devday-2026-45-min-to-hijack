@@ -7,7 +7,7 @@
 targetScope = 'resourceGroup'
 
 // ---------------------------------------------------------------- général
-@description('Région. Carte 03 : le pipeline la change via la variable AZ_LOCATION.')
+@description('Région. Carte 03 : « var region » dans main.bicepparam (le pipeline la lit, et peut la forcer via AZ_LOCATION).')
 param location string = resourceGroup().location
 
 @description('Préfixe des noms de ressources.')
