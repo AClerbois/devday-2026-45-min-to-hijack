@@ -16,6 +16,27 @@ a.btn { min-height: 44px; padding: 0 20px; border-radius: 10px; border: 2px soli
         font-weight: 600; display: inline-flex; align-items: center; text-decoration: none; }
 a.btn:hover { border-color: var(--accent); }
 
+/* Jauge de trafic : vert = modèle principal, orange = secours, rouge = échecs. Lisible de loin. */
+.traffic { padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; gap: 8px; transition: border-color .3s; }
+.traffic-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.traffic-title { font-size: 14px; color: var(--muted); }
+.traffic-label { font-weight: 700; font-size: 17px; }
+.traffic-bar { display: flex; height: 22px; border-radius: 999px; overflow: hidden; background: #eeeef1; }
+.seg { display: block; height: 100%; transition: width .6s ease; }
+.seg.primary, .dot.primary { background: #1f9d55; }
+.seg.fallback, .dot.fallback { background: #f08c00; }
+.seg.failed, .dot.failed { background: #d92d20; }
+.seg.idle { background: #eeeef1; }
+.traffic-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.traffic.saturated { border-color: #d92d20; }
+.traffic.saturated .traffic-label { color: #d92d20; animation: traffic-blink 1s steps(2, start) infinite; }
+.traffic.fallback { border-color: #f08c00; }
+.traffic.fallback .traffic-label { color: #b86b00; }
+.traffic.ok .traffic-label { color: #1f9d55; }
+@keyframes traffic-blink { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .traffic.saturated .traffic-label { animation: none; } }
+
 .status { padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); }
 

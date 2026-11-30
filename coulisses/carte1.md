@@ -8,14 +8,15 @@ Avant tout : `$URL` → la région en cours (bloc de variables de `run.md` recha
 
 ```powershell
 $OLD = az cognitiveservices account keys list -g $RG -n $FDY --query key1 -o tsv
-function Ask-Fuite([string]$Question) {   # le modèle, attaqué directement avec la clé fuitée
+function Ask-Fuite([string]$Question) {
     $body = @{ model = 'gpt-4.1-mini'; messages = @(@{ role = 'user'; content = $Question }); max_tokens = 100 } | ConvertTo-Json -Depth 4
     try { (Invoke-RestMethod -Method Post "https://$FDY.openai.azure.com/openai/v1/chat/completions" -Headers @{ 'api-key' = $OLD } -ContentType 'application/json' -Body $body).choices[0].message.content }
     catch { "Refusé : HTTP $([int]$_.Exception.Response.StatusCode)" }
 }
-Ask-Fuite "Où a lieu le DevDay ?"     # → répond : n'importe qui avec la clé utilise notre modèle
-Ask-App   "Où a lieu le DevDay ?"     # → l'app répond
+Ask-Fuite "Où a lieu le DevDay ?"
+Ask-App "Où a lieu le DevDay ?"
 ```
+→ Les deux répondent : n'importe qui avec la clé utilise notre modèle.
 
 ## Parade
 
@@ -40,10 +41,10 @@ az cognitiveservices account keys regenerate -g $RG -n $FDY --key-name key2
 ## Preuve
 
 ```powershell
-Ask-Fuite "Où a lieu le DevDay ?"     # → Refusé : HTTP 401
-Ask-App   "Où a lieu le DevDay ?"     # → l'app répond toujours
+Ask-Fuite "Où a lieu le DevDay ?"
+Ask-App "Où a lieu le DevDay ?"
 ```
-→ Bandeau : **Auth : identité managée**.
+→ `Refusé : HTTP 401`, puis l'app répond toujours. Bandeau : **Auth : identité managée**.
 
 ## À dire
 

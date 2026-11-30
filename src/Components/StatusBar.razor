@@ -2,10 +2,41 @@
 @inject IOptionsMonitor<AiOptions> Ai
 @inject IOptionsMonitor<FeatureOptions> Features
 @inject IConfiguration Config
+@inject Traffic Counter
+
+@{ var s = AppStatus.Read(Ai.CurrentValue, Features.CurrentValue, Config, Counter); var t = s.Load!; }
+
+@* Jauge de trafic : toutes les questions de la salle, 30 dernières secondes. Carte 04 : saturation, puis secours. *@
+<div class="traffic @TrafficState(t)" aria-label="Trafic du modèle">
+    <div class="traffic-head">
+        <span class="traffic-title">Trafic du modèle · 30 s</span>
+        <span class="traffic-label">@TrafficLabel(s, t)</span>
+    </div>
+    <div class="traffic-bar" role="img" aria-label="@TrafficLabel(s, t)">
+        @if (t.Total == 0)
+        {
+            <span class="seg idle" style="width:100%"></span>
+        }
+        else
+        {
+            <span class="seg primary" style="width:@(t.Percent(t.Primary))%" title="@s.Model : @t.Primary"></span>
+            <span class="seg fallback" style="width:@(t.Percent(t.Fallback))%" title="@s.FallbackModel : @t.Fallback"></span>
+            <span class="seg failed" style="width:@(t.Percent(t.Failed))%" title="échecs : @t.Failed"></span>
+        }
+    </div>
+    <div class="traffic-legend">
+        <span><i class="dot primary"></i>@s.Model @t.Primary</span>
+        @if (s.FallbackModel is not null || t.Fallback > 0)
+        {
+            <span><i class="dot fallback"></i>@(s.FallbackModel ?? "secours") (secours) @t.Fallback</span>
+        }
+        <span><i class="dot failed"></i>échecs @t.Failed</span>
+    </div>
+</div>
 
 @* Bandeau d'état : la configuration active. Les protections n'apparaissent qu'une fois activées. *@
 <div class="status" aria-label="Configuration active">
-    @foreach (var (label, value, css) in Chips())
+    @foreach (var (label, value, css) in Chips(s))
     {
         <span class="chip @css">@label : @value</span>
     }
@@ -14,10 +45,19 @@
 @code {
     System.Threading.Timer? _timer;
 
-    IEnumerable<(string Label, string? Value, string? Css)> Chips()
-    {
-        var s = AppStatus.Read(Ai.CurrentValue, Features.CurrentValue, Config);
+    static string TrafficState(Traffic.Snapshot t) =>
+        t.Total == 0 ? "idle" : t.Percent(t.Failed) >= 20 ? "saturated" : t.Fallback > 0 ? "fallback" : "ok";
 
+    static string TrafficLabel(AppStatus s, Traffic.Snapshot t) => TrafficState(t) switch
+    {
+        "idle" => "en attente de questions",
+        "saturated" => $"⚠ MODÈLE SATURÉ · {t.Percent(t.Failed)} % d'échecs",
+        "fallback" => $"✓ SECOURS ACTIF · {t.Percent(t.Fallback)} % par {s.FallbackModel ?? "le secours"}",
+        _ => $"{t.Total} réponses",
+    };
+
+    IEnumerable<(string Label, string? Value, string? Css)> Chips(AppStatus s)
+    {
         // Une couleur par région, et un halo dès qu'on a quitté la région de départ (carte 03, carte 09)
         var home = Config["Demo:HomeRegion"] ?? "swedencentral";
         var moved = !string.Equals(s.Region, home, StringComparison.OrdinalIgnoreCase);
@@ -33,11 +73,11 @@
         if (!s.Export) yield return ("Export", "désactivé", "on");
     }
 
-    // Rafraîchi toutes les 15 s, seulement une fois la page interactive
+    // Rafraîchi toutes les 3 s une fois la page interactive : la jauge vit en direct
     protected override void OnAfterRender(bool firstRender)
     {
         if (firstRender)
-            _timer = new System.Threading.Timer(_ => InvokeAsync(StateHasChanged), null, TimeSpan.FromSeconds(15), TimeSpan.FromSeconds(15));
+            _timer = new System.Threading.Timer(_ => InvokeAsync(StateHasChanged), null, TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(3));
     }
 
     public void Dispose() => _timer?.Dispose();

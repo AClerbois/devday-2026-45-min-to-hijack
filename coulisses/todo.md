@@ -66,7 +66,7 @@ Revue complète du repo du 27 novembre : déroulé, docs, Bicep, pipeline, scrip
   - **Correction** : tester aussi `GET /api/status` et une vraie question sur `POST /api/chat`.
   - **Fichiers** : `.github/workflows/deploy.yml`
 
-- [ ] **8. La remise à zéro efface du travail**
+- [x] **8. La remise à zéro efface du travail** · **Fait (30/11)** : `run.md` remet seulement `infra/` et `src/` depuis le tag (`git checkout etat-build -- :/infra :/src`), sans `reset --hard` ni push forcé.
   - **Problème** : `git reset --hard etat-build` puis le push forcé suppriment tout ce qui a été commité après le tag (correctifs d'Adrien, programme dans `Prompts.cs`…).
   - **Correction** : retaguer `etat-build` après chaque changement voulu, ou remettre à zéro en annulant seulement les commits des cartes.
   - **Fichiers** : `coulisses/run.md` (fin), `coulisses/setup.md` (étape 6)

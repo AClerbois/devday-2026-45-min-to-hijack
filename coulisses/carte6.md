@@ -33,7 +33,7 @@ git commit -am "carte 06 : défense en couches" && git push && gh run watch
 ## Retour à `etat-build`
 
 ```powershell
-git checkout etat-build -- infra/main.bicepparam
+git checkout etat-build -- :/infra/main.bicepparam
 git commit -am "retour etat-build" && git push && gh run watch
 ```
 → Filtre `Microsoft.DefaultV2` reposé. La politique stricte reste dans Foundry, inutilisée.

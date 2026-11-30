@@ -4,22 +4,27 @@ Mène : **Christophe**, Mario en auditeur · Vote : **B, droits juste à temps**
 
 Avant tout : `$URL` → la région en cours (bloc de variables de `run.md` rechargé).
 
+⚠ Jamais `--include-inherited` : Adrien est aussi Owner de la souscription.
+
 ## Parade
 
 ```powershell
-az role assignment list -g $RG -o table                       # → Adrien Owner
+az role assignment list -g $RG -o table
+```
+→ Adrien est Owner.
+
+```powershell
 az role assignment delete --assignee 75d3aefe-042b-4e7a-b7b4-1dee9f4a4235 --role Owner -g $RG
 ```
-⚠ Jamais `--include-inherited` : Adrien est aussi Owner de la souscription.
 
 ## Preuve
 
 ```powershell
-az role assignment list -g $RG -o table                       # → plus d'Adrien
+az role assignment list -g $RG -o table
 az role assignment list -g $RG -o json > audit-acces.json
 az monitor activity-log list -g $RG --offset 1h --query "[].{qui:caller, quoi:operationName.localizedValue}" -o table
 ```
-→ Portail : Adrien éligible à Contributor via PIM (⚠ licence Entra ID P2 à vérifier).
+→ Plus d'Adrien, la preuve est exportée, le journal montre qui a retiré quoi. Portail : Adrien éligible à Contributor via PIM (⚠ licence Entra ID P2 à vérifier).
 
 Pour que le prochain push ne le recrée pas, dans `infra/main.bicepparam` :
 ```bicep
@@ -38,7 +43,7 @@ git commit -am "carte 07 : plus d'Owner permanent" && git push
 ## Retour à `etat-build`
 
 ```powershell
-git checkout etat-build -- infra/main.bicepparam
+git checkout etat-build -- :/infra/main.bicepparam
 git commit -am "retour etat-build" && git push && gh run watch
 Remove-Item audit-acces.json
 ```

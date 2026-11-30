@@ -7,14 +7,23 @@ Avant tout : `$URL` → la région en cours (bloc de variables de `run.md` recha
 ## Avant : Foundry est ouvert sur Internet
 
 ```powershell
-function Ask-Foundry([string]$Question) {   # le modèle, depuis le portable, avec le jeton Entra du présentateur
-    $token = az account get-access-token --resource https://cognitiveservices.azure.com --query accessToken -o tsv
+Resolve-DnsName "$FDY.openai.azure.com" -DnsOnly | Select-Object -First 2 Name, NameHost
+az cognitiveservices account show -g $RG -n $FDY --query properties.publicNetworkAccess -o tsv
+Ask-App "Où a lieu le DevDay ?"
+```
+→ Pas de « privatelink », `Enabled`, l'app répond.
+
+Bonus, le modèle interrogé depuis le portable (jeton Entra du présentateur) :
+```powershell
+function Ask-Foundry([string]$Question) {
+    $token = az account get-access-token --resource 'https://cognitiveservices.azure.com/' --query accessToken -o tsv
     $body = @{ model = 'gpt-4.1-mini'; messages = @(@{ role = 'user'; content = $Question }); max_tokens = 100 } | ConvertTo-Json -Depth 4
     try { (Invoke-RestMethod -Method Post "https://$FDY.openai.azure.com/openai/v1/chat/completions" -Headers @{ Authorization = "Bearer $token" } -ContentType 'application/json' -Body $body).choices[0].message.content }
     catch { "Refusé : HTTP $([int]$_.Exception.Response.StatusCode) $(($_.ErrorDetails.Message | ConvertFrom-Json).error.message)" }
 }
-Ask-Foundry "Où a lieu le DevDay ?"     # → répond, depuis le Wi-Fi de la salle
+Ask-Foundry "Où a lieu le DevDay ?"
 ```
+→ Le modèle répond, depuis le Wi-Fi de la salle.
 
 ## Parade
 
@@ -30,10 +39,12 @@ git commit -am "carte 02 : Foundry en privé" && git push && gh run watch
 ## Preuve
 
 ```powershell
-Ask-Foundry "Où a lieu le DevDay ?"     # → Refusé : HTTP 403, public access is disabled
-Ask-App     "Où a lieu le DevDay ?"     # → l'app répond, via le VNet
+Resolve-DnsName "$FDY.openai.azure.com" -DnsOnly | Select-Object -First 2 Name, NameHost
+az cognitiveservices account show -g $RG -n $FDY --query properties.publicNetworkAccess -o tsv
+Ask-App "Où a lieu le DevDay ?"
+Ask-Foundry "Où a lieu le DevDay ?"
 ```
-→ Bandeau : **Réseau : privé (private endpoint)**.
+→ `...privatelink.openai.azure.com`, `Disabled`, l'app répond (via le VNet), `Refusé : HTTP 403`. Bandeau : **Réseau : privé (private endpoint)**.
 
 ## À dire
 
@@ -47,6 +58,6 @@ Ask-App     "Où a lieu le DevDay ?"     # → l'app répond, via le VNet
 git checkout etat-build -- :/infra/main.bicepparam
 git commit -am "retour etat-build" && git push && gh run watch
 ```
-→ `Ask-Foundry` répond de nouveau. Le VNet et le private endpoint restent en place (mode incrémental) : sans effet sur les autres cartes.
+→ `Enabled`, `Ask-Foundry` répond de nouveau. Le VNet, le private endpoint et le CNAME `privatelink` restent en place (mode incrémental) : la preuve DNS ne marche qu'une fois, sur un Foundry neuf.
 
-> Le rôle « Cognitive Services OpenAI User » du présentateur (`demoUserPrincipalId`) fait partie du build : sa propagation prend plusieurs minutes, impossible en direct. Sans lui, Foundry répond 401 avant même de regarder le réseau.
+> `Ask-Foundry` demande le rôle « Cognitive Services OpenAI User » du présentateur (`demoUserPrincipalId`), posé au build : sa propagation prend jusqu'à ~20 min. Sans lui, Foundry répond 401 avant même de regarder le réseau.

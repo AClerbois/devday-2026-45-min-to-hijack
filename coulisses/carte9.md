@@ -4,17 +4,21 @@ Les trois · Vote : **les deux, c'est le même code** · Rien dans Azure · Sur 
 
 ## La veille
 
+Le téléchargement du modèle est long :
 ```powershell
 winget install Microsoft.FoundryLocal
-foundry model run phi-4-mini       # téléchargement long
+foundry model run phi-4-mini
 ```
 
 ## En direct
 
 ```powershell
-foundry service status             # → URL, ex. http://127.0.0.1:5273
-foundry model list                 # → identifiant exact du modèle
+foundry service status
+foundry model list
+```
+→ L'URL du service (ex. `http://127.0.0.1:5273`) et l'identifiant exact du modèle chargé.
 
+```powershell
 $env:Ai__Mode     = "local"
 $env:Ai__Endpoint = "http://127.0.0.1:5273/v1"
 $env:Ai__Model    = "<identifiant du modèle>"

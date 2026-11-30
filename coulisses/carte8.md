@@ -9,9 +9,10 @@ Avant tout : `$URL` → la région en cours (bloc de variables de `run.md` recha
 ## 1. Sommes-nous touchés ? (30 s)
 
 ```powershell
-dotnet list src package --vulnerable --include-transitive     # → Newtonsoft.Json 12.0.3, High
-Select-String -Path src/*.cs -Pattern "Newtonsoft"            # → Export.cs
+dotnet list src package --vulnerable --include-transitive
+Select-String -Path src/*.cs -Pattern "Newtonsoft"
 ```
+→ `Newtonsoft.Json 12.0.3`, High. Utilisé par `Export.cs`.
 
 ## 2. Mitigation, sans déploiement
 
@@ -37,9 +38,9 @@ git commit -am "carte 08 : correctif + build bloqué si vulnérable" && git push
 ## Preuve
 
 ```powershell
-dotnet list src package --vulnerable     # → aucun package vulnérable
+dotnet list src package --vulnerable
 ```
-→ Bandeau : plus de « Export : désactivé ». L'export marche.
+→ Aucun package vulnérable. Bandeau : plus de « Export : désactivé ». L'export marche.
 
 ## À dire
 
@@ -48,7 +49,7 @@ dotnet list src package --vulnerable     # → aucun package vulnérable
 ## Retour à `etat-build`
 
 ```powershell
-git checkout etat-build -- src/DevDayChaos.csproj
+git checkout etat-build -- :/src/DevDayChaos.csproj
 git commit -am "retour etat-build" && git push && gh run watch
 ```
 → `Newtonsoft.Json 12.0.3` revenu, verrou retiré.

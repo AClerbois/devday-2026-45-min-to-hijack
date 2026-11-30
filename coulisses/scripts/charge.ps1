@@ -25,11 +25,28 @@ $body = @{ question = $Question } | ConvertTo-Json -Compress
 $client = [System.Net.Http.HttpClient]::new()
 $client.Timeout = [TimeSpan]::FromSeconds($TimeoutSec)
 
-Write-Host "$Requests requêtes vers $endpoint, $Concurrency en parallèle…`n"
+Write-Host ''
+Write-Host "  LA SALLE ATTAQUE · $Requests questions · $Concurrency en même temps" -ForegroundColor White
+Write-Host "  $endpoint`n" -ForegroundColor DarkGray
+Write-Host '  temps   réponses de la seconde (█ = 1 question)                 total' -ForegroundColor DarkGray
+
 $sw = [Diagnostics.Stopwatch]::StartNew()
 $inflight = [System.Collections.Generic.List[object]]::new()
 $results = [System.Collections.Generic.List[object]]::new()
 $sent = 0
+$okSec = 0; $koSec = 0; $okTotal = 0; $koTotal = 0; $second = 1
+
+# Une ligne par seconde : vert = répondu, rouge = échec. Lisible au fond de la salle.
+function Write-Second {
+    $width = 50
+    $g = [math]::Min($okSec, $width); $r = [math]::Min($koSec, $width - $g)
+    Write-Host ("  {0,3} s  " -f $second) -NoNewline -ForegroundColor DarkGray
+    Write-Host ('█' * $g) -NoNewline -ForegroundColor Green
+    Write-Host ('█' * $r) -NoNewline -ForegroundColor Red
+    Write-Host (' ' * ($width - $g - $r) + '  ') -NoNewline
+    Write-Host ("{0,4} ✓" -f $okTotal) -NoNewline -ForegroundColor Green
+    Write-Host ("{0,5} ✗" -f $koTotal) -ForegroundColor ($koTotal ? 'Red' : 'DarkGray')
+}
 
 try {
     while ($sent -lt $Requests -or $inflight.Count) {
@@ -38,28 +55,44 @@ try {
             $inflight.Add([pscustomobject]@{ Task = $client.PostAsync($endpoint, $content); Start = $sw.ElapsedMilliseconds })
             $sent++
         }
-        $i = [Threading.Tasks.Task]::WaitAny([Threading.Tasks.Task[]]@($inflight.Task))
-        $item = $inflight[$i]
-        $inflight.RemoveAt($i)
+        # Attente courte : la ligne de la seconde s'affiche même quand rien ne revient (c'est la panne)
+        $i = [Threading.Tasks.Task]::WaitAny([Threading.Tasks.Task[]]@($inflight.Task), 200)
+        if ($i -ge 0) {
+            $item = $inflight[$i]
+            $inflight.RemoveAt($i)
 
-        # 0 : pas de réponse à temps, connexion refusée…
-        $code = 0
-        if ($item.Task.IsCompletedSuccessfully) {
-            $code = [int]$item.Task.Result.StatusCode
-            $item.Task.Result.Dispose()
+            # 0 : pas de réponse à temps, connexion refusée…
+            $code = 0
+            if ($item.Task.IsCompletedSuccessfully) {
+                $code = [int]$item.Task.Result.StatusCode
+                $item.Task.Result.Dispose()
+            }
+            if ($code -eq 200) { $okSec++; $okTotal++ } else { $koSec++; $koTotal++ }
+            $results.Add([pscustomobject]@{ Code = $code; Ms = $sw.ElapsedMilliseconds - $item.Start })
         }
-        $ok = $code -eq 200
-        Write-Host -NoNewline ($ok ? '.' : 'x') -ForegroundColor ($ok ? 'Green' : 'Red')
-        $results.Add([pscustomobject]@{ Code = $code; Ms = $sw.ElapsedMilliseconds - $item.Start })
+        if ($sw.Elapsed.TotalSeconds -ge $second) {
+            Write-Second
+            $okSec = 0; $koSec = 0; $second++
+        }
     }
+    if ($okSec -or $koSec) { Write-Second }
 }
 finally {
     $client.Dispose()
 }
 $sw.Stop()
 
-# --- Bilan
-Write-Host "`n"
+# --- Verdict, en gros
+$rate = $okTotal / $Requests
+$verdict = $rate -ge 0.99 ? "  TOUT PASSE : $okTotal / $Requests réponses  " : "  PANNE : $koTotal questions sur $Requests sans réponse  "
+$bg = $rate -ge 0.99 ? 'DarkGreen' : 'DarkRed'
+Write-Host ''
+Write-Host (' ' * ($verdict.Length + 4)) -BackgroundColor $bg
+Write-Host "  $verdict  " -BackgroundColor $bg -ForegroundColor White
+Write-Host (' ' * ($verdict.Length + 4)) -BackgroundColor $bg
+
+# --- Détail
+Write-Host ''
 $results | Group-Object Code | Sort-Object Name | ForEach-Object {
     $label = switch ([int]$_.Name) {
         200 { 'OK' }

@@ -9,7 +9,7 @@ Avant tout : `$URL` → la région en cours (bloc de variables de `run.md` recha
 ```powershell
 ./coulisses/scripts/charge.ps1 $URL
 ```
-→ « x » rouges à partir de ~20 s. Portail : Application Insights montre les 429 de Foundry.
+→ Terminal : les barres virent au rouge vers 20 s, verdict **PANNE**. App (écran et téléphones) : la jauge passe au rouge, **⚠ MODÈLE SATURÉ · xx % d'échecs**.
 
 ## Parade
 
@@ -26,9 +26,9 @@ git commit -am "carte 04 : modèle de repli" && git push && gh run watch
 ## Preuve
 
 ```powershell
-./coulisses/scripts/charge.ps1 $URL      # → que des 200
+./coulisses/scripts/charge.ps1 $URL
 ```
-→ Bandeau : **Secours : gpt-4.1-nano** · **Limite : 5 / min**.
+→ Verdict **TOUT PASSE**. Jauge orange : **✓ SECOURS ACTIF · xx % par gpt-4.1-nano**. Bandeau : **Secours : gpt-4.1-nano** · **Limite : 5 / min**.
 
 ## À dire
 
@@ -38,7 +38,7 @@ git commit -am "carte 04 : modèle de repli" && git push && gh run watch
 ## Retour à `etat-build`
 
 ```powershell
-git checkout etat-build -- infra/main.bicepparam
+git checkout etat-build -- :/infra/main.bicepparam
 git commit -am "retour etat-build" && git push && gh run watch
 az cognitiveservices account deployment delete -g $RG -n $FDY --deployment-name gpt-4.1-nano
 ```

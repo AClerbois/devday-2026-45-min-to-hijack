@@ -23,10 +23,10 @@ git commit -am "carte 05 : moitié prix" && git push && gh run watch
 ## Preuve
 
 ```powershell
-az appservice plan list -g $RG --query "[].sku.name" -o tsv     # → B1
-Ask-App "Où a lieu le DevDay ?"                                  # → répond
+az appservice plan list -g $RG --query "[].sku.name" -o tsv
+Ask-App "Où a lieu le DevDay ?"
 ```
-→ Diapo des chiffres, puis le budget dans le portail.
+→ `B1`, l'app répond. Puis la diapo des chiffres, et le budget dans le portail.
 
 ## À dire
 
@@ -36,7 +36,7 @@ Ask-App "Où a lieu le DevDay ?"                                  # → répond
 ## Retour à `etat-build`
 
 ```powershell
-git checkout etat-build -- infra/main.bicepparam
+git checkout etat-build -- :/infra/main.bicepparam
 git commit -am "retour etat-build" && git push && gh run watch
 ```
 → Plan revenu en P0v3. Le budget reste en place (mode incrémental) : sans effet.

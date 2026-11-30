@@ -6,6 +6,7 @@ Avant : la France tourne. Dans `infra/main.bicepparam` : `var region = 'swedence
 
 ## Parade
 
+La panne vise la Suède en dur, quelles que soient les variables chargées :
 ```powershell
 az webapp stop -g rg-devday-2026-devsecops-talk-swedencentral -n app-devday-chaos-swedencentral
 ```
@@ -24,10 +25,10 @@ git commit -am "carte 03 : bascule en France" && git push && gh run watch
 
 Relancer le bloc de variables de `run.md`, puis :
 ```powershell
-$URL                     # → ...-francecentral.azurewebsites.net
+$URL
 Ask-App "Où a lieu le DevDay ?"
 ```
-→ QR France (diapo 18 : `18` + Entrée). Bandeau : **Région : francecentral en bleu**.
+→ `...-francecentral.azurewebsites.net`, l'app répond. QR France (diapo 18 : `18` + Entrée). Bandeau : **Région : francecentral en bleu**.
 
 ## À dire
 
@@ -39,7 +40,7 @@ Ask-App "Où a lieu le DevDay ?"
 
 ```powershell
 az webapp start -g rg-devday-2026-devsecops-talk-swedencentral -n app-devday-chaos-swedencentral
-git checkout etat-build -- infra/main.bicepparam
+git checkout etat-build -- :/infra/main.bicepparam
 git commit -am "retour etat-build" && git push && gh run watch
 ```
 Relancer le bloc de variables. ⚠ Tant que la région vaut `francecentral`, chaque push part en France.

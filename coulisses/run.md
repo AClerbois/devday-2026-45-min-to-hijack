@@ -330,10 +330,12 @@ az group delete -n rg-devday-2026-devsecops-talk-francecentral --yes
 az cognitiveservices account list-deleted -o table
 az cognitiveservices account purge -g <rg> -n <nom-foundry> -l <région>
 
-# Revenir au code du build (la région, « var region » dans main.bicepparam, revient avec)
+# Revenir à l'infra et au code du build, SANS toucher à la doc ni réécrire l'historique
+# (la région, « var region » dans main.bicepparam, revient avec)
 git switch main
-git reset --hard etat-build
-git push --force origin main      # relance le pipeline : la Suède est recréée
+git checkout etat-build -- :/infra :/src
+git commit -m "remise à zéro : infra et code de etat-build"
+git push                          # relance le pipeline : la Suède est recréée
 gh run watch
 
 # La région de reprise, avec le même état du build (carte 03)
@@ -344,4 +346,6 @@ L'app répond tout de suite : en mode clé, le Bicep lui donne la clé du Foundr
 
 > **Crédit Azure** : les deux régions coûtent deux fois le build. Entre deux répétitions, supprimer au moins la France, et ne la redéployer que pour tester la carte 03 et à J-1.
 
-> Si la protection de branche de `main` est active, autoriser le push forcé pour toi seul, ou la désactiver le temps de la remise à zéro.
+> Pas de `git reset --hard` ni de push forcé : ils effaceraient les commits faits après le tag (fiches, doc, correctifs). Le `checkout` ne remet que `infra/` et `src/`.
+>
+> **En répétition** : empiler les cartes sans retour entre elles, et faire cette remise à zéro une seule fois à la fin. Elle supprime aussi ce que le mode incrémental laisse en place (private endpoint et CNAME `privatelink`, déploiement nano, politique stricte, budget).

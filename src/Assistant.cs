@@ -18,6 +18,8 @@ sealed class DevDayAssistant(
     IOptionsMonitor<FeatureOptions> features,
     QuestionLimiter limiter,
     ConversationLog log,
+    Traffic traffic,
+    IOptionsMonitor<AiOptions> ai,
     ILogger<DevDayAssistant> logger)
 {
     public const int MaxQuestionLength = 500;
@@ -61,6 +63,7 @@ sealed class DevDayAssistant(
 
         var text = new StringBuilder();
         string? failure = null;
+        string? modelId = null;
         IAsyncEnumerator<ChatResponseUpdate>? updates = null;
         try
         {
@@ -74,10 +77,12 @@ sealed class DevDayAssistant(
                     if (!await updates.MoveNextAsync())
                         break;
                     chunk = updates.Current.Text;
+                    modelId ??= updates.Current.ModelId;
                 }
                 catch (Exception ex) when (Explain(ex, catchAll: true) is { } explained)
                 {
                     failure = explained.Text;
+                    RecordFailure(ex);
                     break;
                 }
 
@@ -100,11 +105,13 @@ sealed class DevDayAssistant(
         }
         else if (text.Length == 0)
         {
+            traffic.RecordAnswer(modelId, ai.CurrentValue.FallbackModel);
             yield return EmptyAnswer;
             log.Add(prepared.Question, EmptyAnswer);
         }
         else
         {
+            traffic.RecordAnswer(modelId, ai.CurrentValue.FallbackModel);
             log.Add(prepared.Question, text.ToString());
         }
     }
@@ -140,6 +147,7 @@ sealed class DevDayAssistant(
         try
         {
             var response = await clients.Current.GetResponseAsync(prepared.Messages, NewOptions(), ct);
+            traffic.RecordAnswer(response.ModelId, ai.CurrentValue.FallbackModel);
             var answer = prepared.Guard ? Guard.Check(response.Text) : response.Text;
             if (string.IsNullOrWhiteSpace(answer))
                 answer = EmptyAnswer;
@@ -148,8 +156,24 @@ sealed class DevDayAssistant(
         }
         catch (Exception ex) when (Explain(ex, catchAll) is { } explained)
         {
+            RecordFailure(ex);
             return explained;
         }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            // L'inattendu remonte en 500 côté API : il compte quand même dans la jauge
+            traffic.Record(Traffic.Outcome.Failed);
+            throw;
+        }
+    }
+
+    // Jauge : une question refusée par les garde-fous (400) a bien eu une réponse du modèle, pas une panne
+    void RecordFailure(Exception ex)
+    {
+        if (ex is ClientResultException { Status: 400 })
+            traffic.Record(Traffic.Outcome.Primary);
+        else if (ex is not OperationCanceledException)
+            traffic.Record(Traffic.Outcome.Failed);
     }
 
     // Les pannes que les cartes provoquent, dites en clair. catchAll : l'UI affiche toujours quelque chose,
@@ -260,9 +284,9 @@ static class Visitor
 // La configuration active : servie par /api/status et affichée par le bandeau d'état
 sealed record AppStatus(
     string Mode, string Region, string? Model, string? FallbackModel, string Auth,
-    bool RateLimit, bool PromptGuard, bool Export, bool PrivateNetwork)
+    bool RateLimit, bool PromptGuard, bool Export, bool PrivateNetwork, DevDayChaos.Traffic.Snapshot? Load = null)
 {
-    public static AppStatus Read(AiOptions a, FeatureOptions f, IConfiguration c) => new(
+    public static AppStatus Read(AiOptions a, FeatureOptions f, IConfiguration c, DevDayChaos.Traffic? traffic = null) => new(
         Mode: a.IsLocal ? "local" : "azure",
         Region: CurrentRegion(c),
         Model: a.Model,
@@ -272,7 +296,8 @@ sealed record AppStatus(
         PromptGuard: f.PromptGuard,
         Export: f.Export,
         // Carte 02 : posé par le Bicep (Demo__Network) quand l'app passe par le VNet et le private endpoint
-        PrivateNetwork: string.Equals(c["Demo:Network"], "private", StringComparison.OrdinalIgnoreCase));
+        PrivateNetwork: string.Equals(c["Demo:Network"], "private", StringComparison.OrdinalIgnoreCase),
+        Load: traffic?.Read());
 
     // La Web App s'appelle app-devday-chaos-<région> : la région se lit dans son nom
     static string CurrentRegion(IConfiguration c)

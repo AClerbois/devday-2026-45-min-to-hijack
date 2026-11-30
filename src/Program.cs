@@ -18,6 +18,7 @@ builder.Services.Configure<FeatureOptions>(config.GetSection("Features"));
 builder.Services.AddSingleton<ChatClientProvider>();
 builder.Services.AddSingleton<ConversationLog>();
 builder.Services.AddSingleton<QuestionLimiter>();
+builder.Services.AddSingleton<Traffic>();
 builder.Services.AddSingleton<DevDayAssistant>();
 
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
@@ -33,8 +34,8 @@ app.UseAntiforgery();
 app.MapStaticAssets();
 
 // ---------------------------------------------------------------- état de la configuration
-app.MapGet("/api/status", (IOptionsMonitor<AiOptions> ai, IOptionsMonitor<FeatureOptions> features, IConfiguration c) =>
-    AppStatus.Read(ai.CurrentValue, features.CurrentValue, c));
+app.MapGet("/api/status", (IOptionsMonitor<AiOptions> ai, IOptionsMonitor<FeatureOptions> features, IConfiguration c, Traffic traffic) =>
+    AppStatus.Read(ai.CurrentValue, features.CurrentValue, c, traffic));
 
 // ---------------------------------------------------------------- la question au modèle
 // Utilisée par le test de fumée du pipeline, les preuves de run.md et coulisses/scripts/charge.ps1.
