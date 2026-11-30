@@ -21,7 +21,8 @@ a.btn:hover { border-color: var(--accent); }
 
 /* Région : une couleur par région, et un halo quand l'app a quitté la région de départ (carte 03, carte 09) */
 .chip.region { font-weight: 600; }
-.chip.region-swedencentral { border-color: #006aa7; color: #006aa7; background: #e8f2fa; }
+/* Suède : jaune, texte bleu. France : bleu plein, texte blanc. Deux couleurs franches, lisibles de loin à l'écran. */
+.chip.region-swedencentral { border-color: #006aa7; color: #004b7a; background: #fecc02; }
 .chip.region.moved { border-color: var(--accent); background: var(--accent); color: #fff;
                      box-shadow: 0 0 0 4px rgba(217, 72, 28, .25); animation: region-moved 1.2s ease-out 3; }
 .chip.region-francecentral.moved { border-color: #002395; background: #002395; box-shadow: 0 0 0 4px rgba(237, 41, 57, .45); }
