@@ -14,6 +14,9 @@ param fallbackModelName string
 param aiAuth string
 param appInsightsConnectionString string
 param featureFlags object
+@description('Carte 05 : affichés au bandeau (rétention des logs en jours, budget mensuel en euros, 0 = aucun).')
+param logRetentionDays int
+param budgetAmount int
 
 var integrated = !empty(appSubnetId)
 
@@ -45,6 +48,10 @@ var baseSettings = [
   { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: appInsightsConnectionString }
   // Carte 02 : affiché au bandeau (« Réseau : privé ») une fois l'app intégrée au VNet
   { name: 'Demo__Network', value: integrated ? 'private' : 'public' }
+  // Carte 05 : le plan, la rétention et le budget, affichés au bandeau avec le coût du plan
+  { name: 'Demo__Plan', value: sku }
+  { name: 'Demo__LogRetentionDays', value: string(logRetentionDays) }
+  { name: 'Demo__Budget', value: string(budgetAmount) }
 ]
 
 // Carte 01, le piège : en mode clé, l'app reçoit la clé du Foundry DE SA RÉGION en app setting.

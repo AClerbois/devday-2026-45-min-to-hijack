@@ -4,7 +4,7 @@ Mène : **Christophe** · Vote : **B, on réduit le modèle** · Parade ≤ 5 mi
 
 Avant tout : `$URL` → la région en cours (bloc de variables de `run.md` rechargé).
 
-Avant : la diapo des chiffres avant/après est prête (Cost Management n'est pas en temps réel).
+Avant : montrer le bandeau, **Plan : P0v3 · ≈ 58 €/mois**, **Logs : 90 j**, et la jauge, **⏱ médiane** du temps de réponse.
 
 ## Parade
 
@@ -26,7 +26,9 @@ git commit -am "carte 05 : moitié prix" && git push && gh run watch
 az appservice plan list -g $RG --query "[].sku.name" -o tsv
 Ask-App "Où a lieu le DevDay ?"
 ```
-→ `B1`, l'app répond. Puis la diapo des chiffres, et le budget dans le portail.
+→ `B1`, l'app répond. Bandeau : **Plan : B1 · ≈ 12 €/mois**, **Économie : ÷ 4,9 (avant ≈ 58 €/mois)**, **Logs : 30 j**, **Budget : 50 €/mois, alertes**. Jauge : la **⏱ médiane** ne bouge presque pas, le temps passe dans le modèle, pas dans la Web App.
+
+Prix publics App Service Linux, Suède Centrale, sans remise (prices.azure.com, relevés le 30/11/2026).
 
 ## À dire
 

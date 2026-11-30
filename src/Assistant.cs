@@ -64,6 +64,7 @@ sealed class DevDayAssistant(
         var text = new StringBuilder();
         string? failure = null;
         string? modelId = null;
+        var clock = System.Diagnostics.Stopwatch.StartNew();
         IAsyncEnumerator<ChatResponseUpdate>? updates = null;
         try
         {
@@ -105,13 +106,13 @@ sealed class DevDayAssistant(
         }
         else if (text.Length == 0)
         {
-            traffic.RecordAnswer(modelId, ai.CurrentValue.FallbackModel);
+            traffic.RecordAnswer(modelId, ai.CurrentValue.FallbackModel, clock.ElapsedMilliseconds);
             yield return EmptyAnswer;
             log.Add(prepared.Question, EmptyAnswer);
         }
         else
         {
-            traffic.RecordAnswer(modelId, ai.CurrentValue.FallbackModel);
+            traffic.RecordAnswer(modelId, ai.CurrentValue.FallbackModel, clock.ElapsedMilliseconds);
             log.Add(prepared.Question, text.ToString());
         }
     }
@@ -146,8 +147,9 @@ sealed class DevDayAssistant(
     {
         try
         {
+            var clock = System.Diagnostics.Stopwatch.StartNew();
             var response = await clients.Current.GetResponseAsync(prepared.Messages, NewOptions(), ct);
-            traffic.RecordAnswer(response.ModelId, ai.CurrentValue.FallbackModel);
+            traffic.RecordAnswer(response.ModelId, ai.CurrentValue.FallbackModel, clock.ElapsedMilliseconds);
             var answer = prepared.Guard ? Guard.Check(response.Text) : response.Text;
             if (string.IsNullOrWhiteSpace(answer))
                 answer = EmptyAnswer;
@@ -284,8 +286,20 @@ static class Visitor
 // La configuration active : servie par /api/status et affichée par le bandeau d'état
 sealed record AppStatus(
     string Mode, string Region, string? Model, string? FallbackModel, string Auth,
-    bool RateLimit, bool PromptGuard, bool Export, bool PrivateNetwork, DevDayChaos.Traffic.Snapshot? Load = null)
+    bool RateLimit, bool PromptGuard, bool Export, bool PrivateNetwork,
+    string? Plan, decimal? PlanEurosPerMonth, int? LogRetentionDays, int Budget,
+    DevDayChaos.Traffic.Snapshot? Load = null)
 {
+    // Carte 05 : prix publics App Service Linux, Suède Centrale, sans remise (prices.azure.com, relevés le 30/11/2026, 730 h/mois)
+    public const string BuildPlan = "P0v3";
+    static readonly Dictionary<string, decimal> PlanPrices = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["P0v3"] = 58.33m,
+        ["B1"] = 11.83m,
+    };
+
+    public static decimal? PriceOf(string? plan) => plan is not null && PlanPrices.TryGetValue(plan, out var p) ? p : null;
+
     public static AppStatus Read(AiOptions a, FeatureOptions f, IConfiguration c, DevDayChaos.Traffic? traffic = null) => new(
         Mode: a.IsLocal ? "local" : "azure",
         Region: CurrentRegion(c),
@@ -297,6 +311,10 @@ sealed record AppStatus(
         Export: f.Export,
         // Carte 02 : posé par le Bicep (Demo__Network) quand l'app passe par le VNet et le private endpoint
         PrivateNetwork: string.Equals(c["Demo:Network"], "private", StringComparison.OrdinalIgnoreCase),
+        Plan: c["Demo:Plan"],
+        PlanEurosPerMonth: PriceOf(c["Demo:Plan"]),
+        LogRetentionDays: int.TryParse(c["Demo:LogRetentionDays"], out var days) ? days : null,
+        Budget: int.TryParse(c["Demo:Budget"], out var budget) ? budget : 0,
         Load: traffic?.Read());
 
     // La Web App s'appelle app-devday-chaos-<région> : la région se lit dans son nom

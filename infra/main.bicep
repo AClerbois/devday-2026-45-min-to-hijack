@@ -153,6 +153,8 @@ module webapp 'modules/webapp.bicep' = {
     aiAuth: aiAuth
     appInsightsConnectionString: monitoring.outputs.appInsightsConnectionString
     featureFlags: appFeatures
+    logRetentionDays: logRetentionDays
+    budgetAmount: budgetAmount
   }
 }
 

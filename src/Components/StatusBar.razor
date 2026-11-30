@@ -31,6 +31,10 @@
             <span><i class="dot fallback"></i>@(s.FallbackModel ?? "secours") (secours) @t.Fallback</span>
         }
         <span><i class="dot failed"></i>échecs @t.Failed</span>
+        @if (t.MedianMs is { } ms)
+        {
+            <span class="traffic-latency">⏱ médiane @((ms / 1000.0).ToString("0.0", System.Globalization.CultureInfo.GetCultureInfo("fr-FR"))) s</span>
+        }
     </div>
 </div>
 
@@ -65,6 +69,17 @@
 
         yield return ("Modèle", s.Model, null);
         yield return ("Auth", s.Auth, null);
+
+        // Carte 05 : le plan et son coût, la rétention des logs, le budget. Allumés dès qu'on a réduit.
+        if (s.Plan is not null)
+        {
+            var reduced = !string.Equals(s.Plan, AppStatus.BuildPlan, StringComparison.OrdinalIgnoreCase);
+            yield return ("Plan", s.PlanEurosPerMonth is { } price ? $"{s.Plan} · ≈ {price:0} €/mois" : s.Plan, reduced ? "on" : null);
+            if (reduced && s.PlanEurosPerMonth is { } now && AppStatus.PriceOf(AppStatus.BuildPlan) is { } before && now > 0)
+                yield return ("Économie", $"÷ {before / now:0.0} (avant ≈ {before:0} €/mois)", "on saving");
+        }
+        if (s.LogRetentionDays is { } days) yield return ("Logs", $"{days} j", days < 90 ? "on" : null);
+        if (s.Budget > 0) yield return ("Budget", $"{s.Budget} €/mois, alertes", "on");
         if (s.Mode == "local") yield return ("Mode", "local", "on");
         if (s.PrivateNetwork) yield return ("Réseau", "privé (private endpoint)", "on");
         if (s.FallbackModel is not null) yield return ("Secours", s.FallbackModel, "on");
