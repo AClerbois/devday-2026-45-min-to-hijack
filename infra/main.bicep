@@ -30,13 +30,13 @@ param modelName string = 'gpt-4.1-mini'
 param modelVersion string = '2025-04-14'
 
 @description('Carte 04 : quota volontairement serré au build (en milliers de tokens par minute). Assez pour l\'usage normal de la salle, pas pour scripts/charge.ps1. À confirmer au dry-run.')
-param modelCapacity int = 10
+param modelCapacity int = 100
 
 @description('Carte 04 : modèle de repli. Un AUTRE modèle, car le quota est compté par modèle. Vide = pas de repli.')
 param fallbackModelName string = ''
 param fallbackModelVersion string = ''
-@description('Carte 04 : capacité du repli, assez large pour absorber charge.ps1. À confirmer au dry-run (et dans la demande de quota).')
-param fallbackModelCapacity int = 50
+@description('Carte 04 : capacité du repli, assez large pour absorber charge.ps1 en plus de la salle. Dry-run du 30/11 : 50 ne suffisait pas (limite en requêtes par minute).')
+param fallbackModelCapacity int = 500
 
 @description('DataZoneStandard : les données restent dans la zone UE.')
 param deploymentSku string = 'DataZoneStandard'

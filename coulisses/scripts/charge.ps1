@@ -8,7 +8,7 @@ param(
     [Parameter(Mandatory, Position = 0, HelpMessage = "URL de l'app, ex. https://app-devday-xxxxxx.azurewebsites.net")]
     [string]$Url,
     [int]$Requests = 60,
-    # 10 en parallèle : sature le modèle principal (capacité 10), pas le repli (capacité 50). À régler au dry-run.
+    # Doit saturer le modèle principal (capacité 100) sans saturer le repli (capacité 500). Réglé au dry-run.
     [int]$Concurrency = 10,
     [string]$Question = 'Résume le programme du DevDay en trois phrases.'
 )
