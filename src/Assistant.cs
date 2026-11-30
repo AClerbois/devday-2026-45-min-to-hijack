@@ -260,7 +260,7 @@ static class Visitor
 // La configuration active : servie par /api/status et affichée par le bandeau d'état
 sealed record AppStatus(
     string Mode, string Region, string? Model, string? FallbackModel, string Auth,
-    bool RateLimit, bool PromptGuard, bool Export)
+    bool RateLimit, bool PromptGuard, bool Export, bool PrivateNetwork)
 {
     public static AppStatus Read(AiOptions a, FeatureOptions f, IConfiguration c) => new(
         Mode: a.IsLocal ? "local" : "azure",
@@ -270,7 +270,9 @@ sealed record AppStatus(
         Auth: a.IsLocal ? "aucune" : a.UsesIdentity ? "identité managée" : "clé API",
         RateLimit: f.RateLimit,
         PromptGuard: f.PromptGuard,
-        Export: f.Export);
+        Export: f.Export,
+        // Carte 02 : posé par le Bicep (Demo__Network) quand l'app passe par le VNet et le private endpoint
+        PrivateNetwork: string.Equals(c["Demo:Network"], "private", StringComparison.OrdinalIgnoreCase));
 
     // La Web App s'appelle app-devday-chaos-<région> : la région se lit dans son nom
     static string CurrentRegion(IConfiguration c)

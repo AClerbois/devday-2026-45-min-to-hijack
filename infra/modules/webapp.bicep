@@ -43,6 +43,8 @@ var baseSettings = [
   { name: 'Ai__FallbackModel', value: fallbackModelName }
   { name: 'Ai__Auth', value: aiAuth }
   { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: appInsightsConnectionString }
+  // Carte 02 : affiché au bandeau (« Réseau : privé ») une fois l'app intégrée au VNet
+  { name: 'Demo__Network', value: integrated ? 'private' : 'public' }
 ]
 
 // Carte 01, le piège : en mode clé, l'app reçoit la clé du Foundry DE SA RÉGION en app setting.

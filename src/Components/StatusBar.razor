@@ -26,6 +26,7 @@
         yield return ("Modèle", s.Model, null);
         yield return ("Auth", s.Auth, null);
         if (s.Mode == "local") yield return ("Mode", "local", "on");
+        if (s.PrivateNetwork) yield return ("Réseau", "privé (private endpoint)", "on");
         if (s.FallbackModel is not null) yield return ("Secours", s.FallbackModel, "on");
         if (s.RateLimit) yield return ("Limite", "5 / min", "on");
         if (s.PromptGuard) yield return ("Prompt", "durci", "on");

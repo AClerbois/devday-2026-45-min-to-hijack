@@ -33,6 +33,7 @@ git commit -am "carte 02 : Foundry en privé" && git push && gh run watch
 Ask-Foundry "Où a lieu le DevDay ?"     # → Refusé : HTTP 403, public access is disabled
 Ask-App     "Où a lieu le DevDay ?"     # → l'app répond, via le VNet
 ```
+→ Bandeau : **Réseau : privé (private endpoint)**.
 
 ## À dire
 
