@@ -1,20 +1,19 @@
 #Requires -Version 7.3
-# Carte 04 : simule la salle qui utilise l'app en même temps, pour épuiser le quota du modèle.
-# Avant la parade : des erreurs en cascade (pas de réponse à temps, 429 ou 5xx).
-# Après la parade (modèle de repli) : que des 200.
+# Carte 04 : la salle utilise l'app en même temps, à un rythme régulier, pour épuiser le quota du modèle.
+# Avant la parade : des barres rouges (429 « Quota du modèle épuisé »).
+# Après la parade (modèle de repli) : que du vert.
 #
-# usage : ./coulisses/scripts/charge.ps1 $URL [-Requests 300] [-Concurrency 100] [-TimeoutSec 20] [-Question "..."]
+# usage : ./coulisses/scripts/charge.ps1 $URL [-PerSecond 5] [-Seconds 30] [-TimeoutSec 20] [-Question "..."]
 #
-# Un seul HttpClient et une fenêtre glissante de requêtes en vol : un runspace par requête
-# (ForEach-Object -Parallel) plafonnait vers 95 requêtes par minute, sous la limite du modèle (dry-run du 30/11).
+# 5 questions par seconde = 300 par minute : au-dessus des 100 du modèle principal (capacité 100),
+# en dessous des 500 du repli (capacité 500). Réglé au dry-run du 30/11.
+# Un seul HttpClient : un runspace par requête plafonnait vers 95 requêtes par minute.
 # Sans en-tête X-User : l'app ne limite jamais ces requêtes, seul le quota du modèle compte.
 param(
     [Parameter(Mandatory, Position = 0, HelpMessage = "URL de l'app, ex. https://app-devday-chaos-swedencentral.azurewebsites.net")]
     [string]$Url,
-    [int]$Requests = 300,
-    # 100 en parallèle : sature le modèle principal (capacité 100) sans saturer le repli (capacité 500). Dry-run du 30/11.
-    [int]$Concurrency = 100,
-    # Un spectateur n'attend pas 60 s : au-delà, la requête compte comme un échec, et la panne se voit plus vite
+    [int]$PerSecond = 5,
+    [int]$Seconds = 30,
     [int]$TimeoutSec = 20,
     [string]$Question = 'Résume le programme du DevDay en trois phrases.'
 )
@@ -24,11 +23,12 @@ $endpoint = "$($Url.TrimEnd('/'))/api/chat"
 $body = @{ question = $Question } | ConvertTo-Json -Compress
 $client = [System.Net.Http.HttpClient]::new()
 $client.Timeout = [TimeSpan]::FromSeconds($TimeoutSec)
+$planned = $PerSecond * $Seconds
 
 Write-Host ''
-Write-Host "  LA SALLE ATTAQUE · $Requests questions · $Concurrency en même temps" -ForegroundColor White
+Write-Host "  LA SALLE ATTAQUE · $PerSecond questions par seconde pendant $Seconds s" -ForegroundColor White
 Write-Host "  $endpoint`n" -ForegroundColor DarkGray
-Write-Host '  temps   réponses de la seconde (█ = 1 question)                 total' -ForegroundColor DarkGray
+Write-Host '  temps   réponses de la seconde (█ = 1 question)      total' -ForegroundColor DarkGray
 
 $sw = [Diagnostics.Stopwatch]::StartNew()
 $inflight = [System.Collections.Generic.List[object]]::new()
@@ -38,7 +38,7 @@ $okSec = 0; $koSec = 0; $okTotal = 0; $koTotal = 0; $second = 1
 
 # Une ligne par seconde : vert = répondu, rouge = échec. Lisible au fond de la salle.
 function Write-Second {
-    $width = 50
+    $width = 40
     $g = [math]::Min($okSec, $width); $r = [math]::Min($koSec, $width - $g)
     Write-Host ("  {0,3} s  " -f $second) -NoNewline -ForegroundColor DarkGray
     Write-Host ('█' * $g) -NoNewline -ForegroundColor Green
@@ -49,18 +49,19 @@ function Write-Second {
 }
 
 try {
-    while ($sent -lt $Requests -or $inflight.Count) {
-        while ($inflight.Count -lt $Concurrency -and $sent -lt $Requests) {
+    while ($sent -lt $planned -or $inflight.Count) {
+        # Rythme régulier : autant de questions que le temps écoulé en autorise
+        $due = [math]::Min($planned, [int][math]::Floor($sw.Elapsed.TotalSeconds * $PerSecond) + 1)
+        while ($sent -lt $due) {
             $content = [System.Net.Http.StringContent]::new($body, [Text.Encoding]::UTF8, 'application/json')
             $inflight.Add([pscustomobject]@{ Task = $client.PostAsync($endpoint, $content); Start = $sw.ElapsedMilliseconds })
             $sent++
         }
-        # Attente courte : la ligne de la seconde s'affiche même quand rien ne revient (c'est la panne)
-        $i = [Threading.Tasks.Task]::WaitAny([Threading.Tasks.Task[]]@($inflight.Task), 200)
+
+        $i = $inflight.Count ? [Threading.Tasks.Task]::WaitAny([Threading.Tasks.Task[]]@($inflight.Task), 100) : -1
         if ($i -ge 0) {
             $item = $inflight[$i]
             $inflight.RemoveAt($i)
-
             # 0 : pas de réponse à temps, connexion refusée…
             $code = 0
             if ($item.Task.IsCompletedSuccessfully) {
@@ -70,6 +71,10 @@ try {
             if ($code -eq 200) { $okSec++; $okTotal++ } else { $koSec++; $koTotal++ }
             $results.Add([pscustomobject]@{ Code = $code; Ms = $sw.ElapsedMilliseconds - $item.Start })
         }
+        elseif (-not $inflight.Count) {
+            Start-Sleep -Milliseconds 50
+        }
+
         if ($sw.Elapsed.TotalSeconds -ge $second) {
             Write-Second
             $okSec = 0; $koSec = 0; $second++
@@ -83,9 +88,9 @@ finally {
 $sw.Stop()
 
 # --- Verdict, en gros
-$rate = $okTotal / $Requests
-$verdict = $rate -ge 0.99 ? "  TOUT PASSE : $okTotal / $Requests réponses  " : "  PANNE : $koTotal questions sur $Requests sans réponse  "
-$bg = $rate -ge 0.99 ? 'DarkGreen' : 'DarkRed'
+$rate = $okTotal / [math]::Max(1, $planned)
+$verdict = $rate -ge 0.98 ? "  TOUT PASSE : $okTotal / $planned réponses  " : "  PANNE : $koTotal questions sur $planned sans réponse  "
+$bg = $rate -ge 0.98 ? 'DarkGreen' : 'DarkRed'
 Write-Host ''
 Write-Host (' ' * ($verdict.Length + 4)) -BackgroundColor $bg
 Write-Host "  $verdict  " -BackgroundColor $bg -ForegroundColor White
@@ -96,8 +101,8 @@ Write-Host ''
 $results | Group-Object Code | Sort-Object Name | ForEach-Object {
     $label = switch ([int]$_.Name) {
         200 { 'OK' }
-        429 { 'trop de requêtes (quota du modèle)' }
-        0 { "pas de réponse en $TimeoutSec s (l'app attend le quota)" }
+        429 { 'quota du modèle épuisé' }
+        0 { "pas de réponse en $TimeoutSec s" }
         { $_ -ge 500 } { 'erreur serveur' }
         default { '' }
     }
@@ -106,5 +111,4 @@ $results | Group-Object Code | Sort-Object Name | ForEach-Object {
 }
 $ok = @($results | Where-Object Code -eq 200 | Sort-Object Ms)
 $p50 = if ($ok) { $ok[[int][math]::Floor($ok.Count / 2)].Ms } else { '-' }
-Write-Host ("`n  {0:P0} de succès · médiane {1} ms (réponses 200) · {2:N1} s au total · {3:N0} requêtes/min" -f `
-    ($ok.Count / $Requests), $p50, $sw.Elapsed.TotalSeconds, ($Requests / $sw.Elapsed.TotalMinutes))
+Write-Host ("`n  médiane {0} ms (réponses 200) · {1:N1} s au total" -f $p50, $sw.Elapsed.TotalSeconds) -ForegroundColor DarkGray

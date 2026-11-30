@@ -40,8 +40,11 @@ sealed class ChatClientProvider(IOptionsMonitor<AiOptions> options)
         if (string.IsNullOrWhiteSpace(o.Endpoint) || string.IsNullOrWhiteSpace(o.Model))
             throw new InvalidOperationException("Ai:Endpoint et Ai:Model doivent être renseignés.");
 
+        // Sans repli, pas de nouvelle tentative non plus : un 429 devient tout de suite « Quota du modèle épuisé ».
+        // Avec des tentatives, l'app faisait attendre ~30 s par tentative : la salle ne voyait qu'un sablier,
+        // le client abandonnait avant l'app, et la jauge restait verte (dry-run du 30/11, carte 04).
         if (string.IsNullOrWhiteSpace(o.FallbackModel))
-            return BuildOne(o, o.Model!, retryOn429: true);
+            return BuildOne(o, o.Model!, retryOn429: false);
 
         // Avec un repli, le principal ne réessaie pas : sur un 429, on bascule tout de suite au lieu
         // d'attendre les nouvelles tentatives du client (qui respectent un délai pouvant dépasser 30 s).
