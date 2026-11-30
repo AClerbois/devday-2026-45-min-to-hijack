@@ -235,7 +235,7 @@ Après la générale : ce qui a été trop long, ce que le public n'a pas compri
 | Carte | Date | Déploiement | Parade complète | Vérifications | Notes |
 |---|---|---|---|---|---|
 | 0 Plateforme | 27/11 | Suède 3 min 21 s · France 4 min 45 s (création) | — | 10/10 (0.10 simulé : rouge à capacité 10, vert à 100 avec 10 puis 50 spectateurs fictifs) | Quota P0v3 France à 0, accordé le jour même ; `check-quota.ps1` corrigé (nom `gpt4.1-*`) ; piège Owner posé (Adrien, aussi Owner de la souscription par ailleurs) ; NU1903 Newtonsoft visible dans les logs du pipeline |
-| 01 Clé fuitée | | | | | |
+| 01 Clé fuitée | 30/11 | 5 min 57 s | | ✅ ancienne clé en 401, l'app répond en identité managée | Fenêtre d'erreurs non chronométrée (« Le modèle refuse l'authentification » pendant le run). Run > 5 min : push dès la fin du vote. La clé « fuitée » n'est pas dans `appsettings.json` (setup étape 6 facultative) |
 | 02 Pas de public | | | | | |
 | 03 Région down | 30/11 | 4 min 06 s | | 5/6 (QR France à retester avec le nouveau bandeau) | Bandeau France bleu OK, mêmes réglages qu'en Suède. Piège : rejouer la carte avec les variables sur la France arrête la France ; corrigé, la panne vise la Suède en dur |
 | 04 Quota | 30/11 | 4,2 min | | Panne ✅ · repli ✅ · 298/300 en 200 après | `charge.ps1` actuel ne provoque **pas** la panne (runspace par requête, ~95/min) : prototype HttpClient à 100 en parallèle, panne visible après ~60 s ; 2 erreurs 500 non expliquées après la parade |

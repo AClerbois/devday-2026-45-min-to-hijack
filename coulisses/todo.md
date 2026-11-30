@@ -110,7 +110,10 @@ Revue complète du repo du 27 novembre : déroulé, docs, Bicep, pipeline, scrip
 - [ ] **17.** Carte 05 : l'option « modèle plus petit » (`gpt-4.1-nano`) entre en conflit avec le repli si la carte 04 est passée (deux déploiements du même nom).
 - [ ] **18.** Un changement d'app setting **redémarre** l'app quelques secondes : nuancer « l'app relit ses réglages à chaque requête » dans la carte 08 (`run.md`, `dry-run.md`).
 - [ ] **18 bis.** Le poste de Christophe n'a pas le SDK .NET : `dotnet list … --vulnerable` (contrôle 0.8, carte 08) et la vérification locale du verrou ne passent pas. L'installer avant la carte 08, ou faire ces contrôles sur le poste d'Adrien.
-- [ ] **18 ter.** Le contrôle 0.6 vise moins de 4 min, mais les deux derniers runs ont pris 4 min 7 s et 5 min 1 s. Le point 19 ci-dessous en gagne un peu ; chercher l'étape la plus lente dans le run.
+- [ ] **18 ter.** Le contrôle 0.6 vise moins de 4 min, mais les runs du 30/11 vont de 3 min 17 s à 5 min 57 s (carte 01).
+  - **Cause** : la mise à jour du compte Foundry prend 1 à 3 min selon Azure, même sans changement, et la Web App l'attend (elle prend son nom et son endpoint dans les sorties du module `foundry`).
+  - **Décidé** : le push part dès la fin du vote, pour toutes les cartes (`run.md`, boucle de chaque carte).
+  - **Si ça ne suffit pas** : déployer la Web App en parallèle de Foundry (~40 s de gain), à tester à cause des « RequestConflict » du 27/11. Remesurer le matin de J-1.
 - [x] **19.** **Fait (30/11)** : `paths` sur `src/**`, `infra/**` et `.github/workflows/**`. Problème d'origine : le pipeline redéployait tout à chaque push, même pour la doc : ajouter un `paths-ignore` sur `coulisses/**` et `**.md` (`.github/workflows/deploy.yml`).
 
 ---

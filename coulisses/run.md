@@ -33,7 +33,7 @@ if ($APP) { $URL = "https://$(az webapp show -g $RG -n $APP --query defaultHostN
 ## La boucle de chaque carte
 
 1. **Tirage** (1 min) : un spectateur tire et lit la carte. Projeter sa fiche (diapo masquée).
-2. **Négociation et vote** (1 min 30) : à trois, puis main levée « Qui a raison ? ».
+2. **Négociation et vote** (1 min 30) : à trois, puis main levée « Qui a raison ? ». La ligne Bicep est écrite pendant la négociation, et **le push part dès la fin du vote** : un déploiement prend 4 à 6 min (le compte Foundry à lui seul : 1 à 3 min selon Azure).
 3. **Parade** (5 min) : on **écrit** une ligne de plus dans `infra/main.bicepparam` (le fichier du build ne contient aucune parade ; le code des parades est déjà livré, éteint), puis :
 
    ```powershell
