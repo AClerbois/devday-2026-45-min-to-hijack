@@ -11,14 +11,14 @@ param modelVersion = '2025-04-14'
 param modelCapacity = 100
 
 // Hébergement
-// appSku = 'P0v3'
-// param logRetentionDays = 90
+param appSku = 'P0v3'
+param logRetentionDays = 90
 
 // Hébergement carte 05
-param appSku = 'B1'
-param logRetentionDays = 30
-param budgetAmount = 50
-param budgetEmails = [ 'christophe@sparkx.tech' ]
+//param appSku = 'B1'
+//param logRetentionDays = 30
+//param budgetAmount = 50
+//param budgetEmails = [ 'christophe@sparkx.tech' ]
 
 
 // Accès équipe
@@ -29,4 +29,3 @@ param demoUserPrincipalId = 'd384d044-1103-44af-a665-4fb28fc2a03a'
 // carte 04
 param fallbackModelName = 'gpt-4.1-nano'
 param fallbackModelVersion = '2025-04-14'
-
