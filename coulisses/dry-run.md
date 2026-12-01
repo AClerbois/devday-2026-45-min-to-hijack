@@ -239,7 +239,7 @@ Après la générale : ce qui a été trop long, ce que le public n'a pas compri
 | 02 Pas de public | 30/11 | 5 min 40 s | | ✅ `Disabled`, private endpoint `Approved`, l'app répond via le VNet, `Ask-Foundry` en 403 | Jouée par-dessus la 01. Un `curl` sans autorisation ne prouve rien (401 avant comme après) → rôle de démo `demoUserPrincipalId`, propagé en ~20 min. Bandeau « Réseau : privé » ajouté. La preuve DNS `privatelink` ne marche que sur un Foundry neuf |
 | 03 Région down | 30/11 | 4 min 06 s | | 5/6 (QR France à retester avec le nouveau bandeau) | Bandeau France bleu OK, mêmes réglages qu'en Suède. Piège : rejouer la carte avec les variables sur la France arrête la France ; corrigé, la panne vise la Suède en dur |
 | 04 Quota | 30/11 | 4,2 min, puis 3 min 48 s | | Panne ✅ (285/400 en 429, jauge rouge à 83 %) · repli ✅ (TOUT PASSE, jauge orange) | Rejouée par Christophe avec la jauge de trafic et `charge.ps1` à 10/s pendant 40 s ; l'app ne réessaie plus les 429 sans repli. 1er passage : `charge.ps1` actuel ne provoque **pas** la panne (runspace par requête, ~95/min) : prototype HttpClient à 100 en parallèle, panne visible après ~60 s ; 2 erreurs 500 non expliquées après la parade |
-| 05 Budget | | | | | |
+| 05 Budget | 30/11 | **9 min 47 s** ❌ | | ✅ B1, app qui répond, budget accepté par la Sponsorship | Jouée par-dessus la 04. Infra 140 s, mais le **déploiement du code a pris 331 s** (migration de l'app vers le worker B1). Bandeau ajouté : plan, coût (÷ 4,9), logs, budget ; médiane de 0,4 s sur B1 |
 | 06 Injection | | | | | |
 | 07 Audit | | | | | |
 | 08 CVE | | | | | |

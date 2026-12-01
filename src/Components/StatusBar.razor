@@ -74,9 +74,10 @@
         if (s.Plan is not null)
         {
             var reduced = !string.Equals(s.Plan, AppStatus.BuildPlan, StringComparison.OrdinalIgnoreCase);
-            yield return ("Plan", s.PlanEurosPerMonth is { } price ? $"{s.Plan} · ≈ {price:0} €/mois" : s.Plan, reduced ? "on" : null);
+            var fr = System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
+            yield return ("Plan", s.PlanEurosPerMonth is { } price ? string.Format(fr, "{0} · ≈ {1:0} €/mois", s.Plan, price) : s.Plan, reduced ? "on" : null);
             if (reduced && s.PlanEurosPerMonth is { } now && AppStatus.PriceOf(AppStatus.BuildPlan) is { } before && now > 0)
-                yield return ("Économie", $"÷ {before / now:0.0} (avant ≈ {before:0} €/mois)", "on saving");
+                yield return ("Économie", string.Format(fr, "÷ {0:0.0} (avant ≈ {1:0} €/mois)", before / now, before), "on saving");
         }
         if (s.LogRetentionDays is { } days) yield return ("Logs", $"{days} j", days < 90 ? "on" : null);
         if (s.Budget > 0) yield return ("Budget", $"{s.Budget} €/mois, alertes", "on");

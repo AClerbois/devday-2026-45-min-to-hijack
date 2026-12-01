@@ -115,19 +115,42 @@ jobs:
           echo "app=$(echo "$out" | jq -r .appName.value)" >> "$GITHUB_OUTPUT"
           echo "url=$(echo "$out" | jq -r .appUrl.value)"  >> "$GITHUB_OUTPUT"
 
-      # Étapes « code » : sautées tant que src/ n'existe pas
-      - uses: actions/setup-dotnet@v5
+      # Le code n'est redéployé que s'il a changé : l'app en ligne dit quelle version de src/ elle fait tourner.
+      # Carte 05 : sans ça, le déploiement du code attendait 5 min la migration vers B1 (dry-run du 30/11).
+      # Carte 03 : la France reçoit le code courant si une carte 08 l'a changé, puisque sa version diffère.
+      - name: Code à jour ?
+        id: code
         if: hashFiles('src/**/*.csproj') != ''
+        env:
+          URL: ${{ steps.infra.outputs.url }}
+        run: |
+          want=$(git rev-parse HEAD:src)
+          have=""
+          for i in 1 2 3; do
+            have=$(curl -s --max-time 15 "$URL/api/status" | jq -r '.version // empty' 2>/dev/null) && [ -n "$have" ] && break
+            sleep 5
+          done
+          echo "version=$want" >> "$GITHUB_OUTPUT"
+          if [ "$want" = "$have" ]; then
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "Code inchangé ($want) : pas de redéploiement."
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            echo "Code à déployer : en ligne « ${have:-aucune réponse} », commit « $want »."
+          fi
+
+      - uses: actions/setup-dotnet@v5
+        if: steps.code.outputs.deploy == 'true'
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
       - name: Publication
-        if: hashFiles('src/**/*.csproj') != ''
-        run: dotnet publish src -c Release -o out
+        if: steps.code.outputs.deploy == 'true'
+        run: dotnet publish src -c Release -o out -p:CodeVersion=${{ steps.code.outputs.version }}
 
       # Les identifiants de publication sont désactivés : le déploiement passe par l'identité OIDC
       - uses: azure/webapps-deploy@v3
-        if: hashFiles('src/**/*.csproj') != ''
+        if: steps.code.outputs.deploy == 'true'
         with:
           app-name: ${{ steps.infra.outputs.app }}
           package: out

@@ -290,6 +290,12 @@ sealed record AppStatus(
     string? Plan, decimal? PlanEurosPerMonth, int? LogRetentionDays, int Budget,
     DevDayChaos.Traffic.Snapshot? Load = null)
 {
+    // L'empreinte de src/ gravée au build par le pipeline : il compare avant de redéployer le code
+    public string Version { get; } = typeof(AppStatus).Assembly
+        .GetCustomAttributes(typeof(System.Reflection.AssemblyMetadataAttribute), false)
+        .OfType<System.Reflection.AssemblyMetadataAttribute>()
+        .FirstOrDefault(a => a.Key == "CodeVersion")?.Value ?? "dev";
+
     // Carte 05 : prix publics App Service Linux, Suède Centrale, sans remise (prices.azure.com, relevés le 30/11/2026, 730 h/mois)
     public const string BuildPlan = "P0v3";
     static readonly Dictionary<string, decimal> PlanPrices = new(StringComparer.OrdinalIgnoreCase)

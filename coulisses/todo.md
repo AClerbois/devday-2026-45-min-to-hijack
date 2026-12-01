@@ -114,6 +114,7 @@ Revue complète du repo du 27 novembre : déroulé, docs, Bicep, pipeline, scrip
 - [ ] **18 ter.** Le contrôle 0.6 vise moins de 4 min, mais les runs du 30/11 vont de 3 min 17 s à 5 min 57 s (carte 01).
   - **Cause** : la mise à jour du compte Foundry prend 1 à 3 min selon Azure, même sans changement, et la Web App l'attend (elle prend son nom et son endpoint dans les sorties du module `foundry`).
   - **Décidé** : le push part dès la fin du vote, pour toutes les cartes (`run.md`, boucle de chaque carte).
+  - **Carte 05 : 9 min 47 s.** Le déploiement du code (`azure/webapps-deploy`) a attendu 331 s que l'app migre vers le worker B1. **Fait (01/12)** : le pipeline demande à l'app sa version de `src/` (`/api/status` → `version`, gravée au build) et saute la publication et le déploiement du code si elle n'a pas changé. La France reçoit le code courant à la carte 03 si une carte 08 est passée avant, puisque sa version diffère.
   - **Si ça ne suffit pas** : déployer la Web App en parallèle de Foundry (~40 s de gain), à tester à cause des « RequestConflict » du 27/11. Remesurer le matin de J-1.
 - [x] **19.** **Fait (30/11)** : `paths` sur `src/**`, `infra/**` et `.github/workflows/**`. Problème d'origine : le pipeline redéployait tout à chaque push, même pour la doc : ajouter un `paths-ignore` sur `coulisses/**` et `**.md` (`.github/workflows/deploy.yml`).
 

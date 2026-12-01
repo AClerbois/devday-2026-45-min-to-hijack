@@ -27,4 +27,10 @@
     <PackageReference Include="Newtonsoft.Json" Version="12.0.3" />
   </ItemGroup>
 
+  <!-- Pipeline : l'empreinte de src/ (git rev-parse HEAD:src), servie par /api/status.
+       Le déploiement du code est sauté quand l'app en ligne fait déjà tourner cette version. -->
+  <ItemGroup Condition="'$(CodeVersion)' != ''">
+    <AssemblyMetadata Include="CodeVersion" Value="$(CodeVersion)" />
+  </ItemGroup>
+
 </Project>
