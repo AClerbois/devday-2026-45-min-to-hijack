@@ -1,6 +1,6 @@
 # Carte 10 · WTF-Carte : le bug se corrige presque tout seul
 
-Mène : **Adrien** · Vote : **B, la chaîne agentique prend le relais** · Carte bonus, hors paquet
+Mène : **Adrien** · Vote : **B, la chaîne agentique prend le relais** · **Finale (32'), hors paquet**, remplace la carte 09
 
 ## Le signal
 

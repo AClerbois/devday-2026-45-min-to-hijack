@@ -1,4 +1,6 @@
-# Carte 09 · Le client veut du on-prem (finale)
+# Carte 09 · Le client veut du on-prem
+
+> **Non jouée à cette session** : la finale est la carte 10 (WTF). Fiche gardée pour une prochaine session.
 
 Les trois · Vote : **les deux, c'est le même code** · Rien dans Azure · Sur **la machine de scène**
 

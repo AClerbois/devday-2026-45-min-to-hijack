@@ -241,7 +241,7 @@ L'ordre des cartes est tiré au sort : chaque parade doit marcher quelles que so
 ## 8. Prévoir avant le jour J
 
 - [ ] **Les deux QR codes** (Suède et France, voir l'étape 5), testés avec plusieurs téléphones, en 4G et sur le Wi-Fi de la salle
-- [ ] Foundry Local installé et modèle téléchargé la veille sur la machine de scène (carte 09, voir `run.md`)
+- [x] ~~Foundry Local installé et modèle téléchargé la veille~~ : carte 09 non jouée à cette session
 - [ ] Un passage complet chronométré à trois
 
 Pour remettre la plateforme à zéro entre deux répétitions : voir la fin de `run.md`.

@@ -46,7 +46,8 @@ On **décommente** le bloc de la carte dans `main.bicepparam` (ou on commente la
 | **06** Injection de prompt | `enablePromptShields = true` | Politique de filtrage stricte, et `Features__PromptGuard=true` | Rien : prompt cadré et filtre de sortie livrés au build, éteints. |
 | **07** Audit des accès | piège au build : `devOwnerPrincipalId` = object id d'Adrien | Owner permanent sur le groupe de ressources | Parade en CLI (voir piège 1). |
 | **08** CVE zero-day | rien (option : `featureFlags = { Export: false }` dans le commit du correctif) | — | Mitigation en CLI (`az webapp config appsettings set … Features__Export=false`), puis un seul commit : `Newtonsoft.Json` 13.0.3 et verrou NuGet Audit. |
-| **09** On-prem | rien | — | `dotnet run` en local avec `Ai__Mode=local` et Foundry Local. |
+| 09 On-prem (**non jouée à cette session**) | rien | — | `dotnet run` en local avec `Ai__Mode=local` et Foundry Local. |
+| **10** WTF (finale) | rien | — | Sentry → issue GitHub → agent de reproduction → label `fixable` → agent de correction → PR. Voir `carte10.md`. |
 
 ## Les pièges, à connaître avant la répétition
 

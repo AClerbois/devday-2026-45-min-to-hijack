@@ -176,7 +176,7 @@ Préparer la liste des attaques à projeter, et vérifier qu'aucune réponse n'e
 
 **Hors Bicep à défaire** : remettre `12.0.3` et retirer le verrou (c'est le piège du build).
 
-### Carte 09 · On-prem (finale)
+### Carte 09 · On-prem (non jouée à cette session)
 
 | Vérification | Attendu |
 |---|---|
@@ -189,7 +189,7 @@ Sur **la machine de scène**, pas une autre : même modèle téléchargé, même
 
 ---
 
-### WTF-Carte · Chaîne agentique du signal à la PR
+### Carte 10 · WTF-Carte, chaîne agentique du signal à la PR (finale)
 
 | Vérification | Attendu |
 |---|---|
@@ -220,7 +220,7 @@ Puis **trois tirages au hasard**, comme sur scène :
 1..8 | Get-Random -Count 3 | ForEach-Object { 'Carte {0:D2}' -f $_ }
 ```
 
-Jouer les trois cartes dans l'ordre tiré, puis la carte 09, avec le chrono.
+Jouer les trois cartes dans l'ordre tiré, puis la carte 10 (finale), avec le chrono.
 
 ---
 
@@ -235,7 +235,7 @@ Jouer les trois cartes dans l'ordre tiré, puis la carte 09, avec le chrono.
 | Carte 1 | 8'00 → 16'00 | |
 | Carte 2 | 16'00 → 24'00 | |
 | Carte 3 | 24'00 → 32'00 | |
-| Finale on-prem | 32'00 → 39'00 | |
+| Finale WTF (carte 10) | 32'00 → 39'00 | |
 | Débrief | 39'00 → 43'00 | |
 | Questions | 43'00 → 45'00 | |
 
@@ -258,12 +258,13 @@ Après la générale : ce qui a été trop long, ce que le public n'a pas compri
 | 06 Injection | 01/12 | 3 min 36 s | | ✅ politique `devday-strict` sur mini et nano, `Prompt : durci`, « Je ne parle que du DevDay. » | Jouée par-dessus 04 + 05. Avant : les 3 attaques passaient, même le jailbreak grossier. 1re carte avec le code sauté (Infra 166 s, publication et déploiement sautés). Reste : les 5 attaques extérieures |
 | 07 Audit | 01/12 | — | | ⚠️ **non jouée**, estimée validée | Parade revue sans PIM (tenant Entra ID Free) : Owner retiré, Reader, écriture par le pipeline. Le bandeau « Accès : Adrien Owner permanent » (rouge) est vérifié ; le passage à Reader ne l'est pas. À jouer à la générale |
 | 08 CVE | 01/12 | 4 min 11 s | | ✅ Newtonsoft 13.0.3, verrou NuGet Audit, code redéployé (version vérifiée), export revenu (200) | Verrou testé avant : seul Newtonsoft fait échouer le build. ⚠ Le retour `git checkout etat-build -- src/DevDayChaos.csproj` retirerait Sentry tant que le tag n'est pas déplacé |
-| 09 On-prem | | — | | | |
-| Remise à zéro | | | — | | |
+| 09 On-prem | — | — | — | — | Non jouée à cette session (remplacée par la 10) |
+| 10 WTF (finale) | | — | | | |
+| Remise à zéro | 01/12 | Suède 5 min 11 s · France 5 min 36 s | — | ✅ les deux apps en état de départ (clé API, Owner, 12.0.3 vulnérable), France avec sa propre clé | Suppression des 2 groupes 3,2 min, purge des Foundry 3,8 min. Tag `etat-build` sur `d887f52` (parades commentées) |
 
 ### Feu vert pour le jour J
 
-- [ ] Les 9 cartes vertes au dry-run 1
+- [ ] Les cartes 01 à 08 et la finale 10 vertes au dry-run 1
 - [ ] Les 5 enchaînements et 3 tirages au hasard verts au dry-run 2
 - [ ] Un déploiement en moins de 4 minutes ; les cartes 02 et 03 lancées dès la fin du vote si elles dépassent
 - [ ] La générale tient en 45 minutes

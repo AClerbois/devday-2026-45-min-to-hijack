@@ -65,7 +65,7 @@ Celui qui n'a pas le clavier tient le chrono et annonce les minutes restantes.
 3. Toutes les 8 minutes, un spectateur tire une carte chaos dans un paquet de 8 et la lit à voix haute.
 4. Négociation à trois (1 min 30), puis **vote à main levée « Qui a raison ? »** (20 s).
 5. Correction en direct (5 min), puis la leçon en une phrase.
-6. On tire 3 cartes. La 4e, c'est le client qui l'impose : **on-prem**, à la 32e minute.
+6. On tire 3 cartes. La 4e est imposée à la 32e minute : la **WTF-Carte** (carte 10), un bug que la chaîne agentique corrige presque toute seule.
 7. À la fin : l'architecture d'arrivée face à celle du départ.
 
 ---
@@ -80,7 +80,7 @@ Celui qui n'a pas le clavier tient le chrono et annonce les minutes restantes.
 | 8'00 | **Carte chaos n°1** | selon la carte |
 | 16'00 | **Carte chaos n°2** | selon la carte |
 | 24'00 | **Carte chaos n°3** | selon la carte |
-| 32'00 | **Carte finale : le client veut du on-prem** | Les trois |
+| 32'00 | **Carte finale : la WTF-Carte, le bug se corrige presque tout seul** (carte 10) | Adrien |
 | 39'00 | **Débrief** : avant / après, le code qui a sauvé la finale, 3 leçons | Les trois |
 | 43'00 | Merci, puis questions | — |
 
@@ -101,7 +101,7 @@ Si la salle vote pour la mauvaise option : « La démocratie a parlé. Voici pou
 
 ## Les cartes chaos
 
-8 cartes dans le paquet, 3 tirées par session. La carte 09 est hors paquet, imposée à la fin. La WTF-Carte est une carte bonus qui montre la chaîne agentique complète, de l'alerte Sentry à la pull request.
+8 cartes dans le paquet, 3 tirées par session. La **WTF-Carte (10)** est hors paquet, imposée en finale : elle montre la chaîne agentique complète, de l'alerte Sentry à la pull request. La carte 09 (on-prem) **n'est pas jouée à cette session** ; son code reste en place.
 
 | # | Carte | Mène | Vote « Qui a raison ? » | Parade | Leçon |
 |---|---|---|---|---|---|
@@ -113,12 +113,12 @@ Si la salle vote pour la mauvaise option : « La démocratie a parlé. Voici pou
 | 06 | Injection de prompt | Mario | A « un meilleur prompt suffit » · **B « défense en couches »** | Filtrage strict Foundry, prompt cadré, filtre de sortie | On ne rend pas un LLM incorruptible. On limite ce qu'il peut casser. |
 | 07 | Audit des accès demain matin | Christophe, Mario en auditeur | A « Owner permanent » · **B « droits minimaux, écriture par le pipeline »** | Owner retiré, lecture seule pour les humains, écriture par le pipeline (PR), preuve exportée. Pas de PIM : tenant Entra ID Free | Le moindre privilège, c'est facile au jour 1 et douloureux au jour 300. |
 | 08 | Une CVE zero-day vient de tomber | Mario, Adrien au clavier | A « on attend le correctif » · B « on coupe tout » → **on mesure et on mitige** | Inventaire des dépendances, fonction coupée, correctif, build bloqué si vulnérable | Le jour d'une CVE, la seule question est : suis-je touché ? |
-| **09** | **Le client veut finalement du on-prem** (finale) | Les trois | A « on reste dans le cloud » · B « on rapatrie tout » → **les deux, c'est le même code** | Même code en local avec Foundry Local, Wi-Fi coupé, l'app répond | La portabilité se décide à la première ligne de code. |
-| **WTF** | **Le bug se corrige presque tout seul** (bonus) | Adrien | A « on reprend le dossier à la main » · **B « la chaîne agentique prend le relais »** | Sentry signale le bug, GitHub Automation crée l'issue, un agent reproduit et filme, le label `fixable` déclenche un agent qui ouvre la PR | Une chaîne agentique n'est utile que si chaque agent transmet une preuve vérifiable au suivant. |
+| 09 | Le client veut finalement du on-prem (**non jouée à cette session**) | Les trois | A « on reste dans le cloud » · B « on rapatrie tout » → **les deux, c'est le même code** | Même code en local avec Foundry Local, Wi-Fi coupé, l'app répond | La portabilité se décide à la première ligne de code. |
+| **10** | **WTF-Carte : le bug se corrige presque tout seul** (finale) | Adrien | A « on reprend le dossier à la main » · **B « la chaîne agentique prend le relais »** | Sentry signale le bug, GitHub Automation crée l'issue, un agent reproduit et filme, le label `fixable` déclenche un agent qui ouvre la PR | Une chaîne agentique n'est utile que si chaque agent transmet une preuve vérifiable au suivant. |
 
 La carte 08 est une **simulation annoncée comme telle** : une vraie CVE, déjà connue (`Newtonsoft.Json 12.0.3`, CVE-2024-21907), plantée volontairement au build.
 
-La carte 09 tombe bien : souveraineté et rapatriement sont dans toutes les têtes, et Microsoft propose lui-même ce scénario (cloud privé souverain sur Azure Local, Foundry Local pour l'inférence en local). Nuance à placer au débrief : **souverain ne veut pas dire on-prem, et on-prem ne veut pas dire sûr.**
+*(Non jouée à cette session, gardée pour une prochaine.)* La carte 09 tombe bien : souveraineté et rapatriement sont dans toutes les têtes, et Microsoft propose lui-même ce scénario (cloud privé souverain sur Azure Local, Foundry Local pour l'inférence en local). Nuance à placer au débrief : **souverain ne veut pas dire on-prem, et on-prem ne veut pas dire sûr.**
 
 La WTF-Carte ne supprime ni la revue ni la responsabilité humaine : elle automatise la reconstruction du contexte, la reproduction et la proposition de correctif. Le passage au label `fixable` est la frontière entre « bug signalé » et « bug démontré, prêt à être pris en charge ».
 
@@ -235,7 +235,8 @@ coulisses/
 - [ ] Chaque parade chronométrée : 5 minutes maximum, déploiement compris
 - [ ] Enchaînements testés : 02 puis 03, 03 puis 02, et un ordre tiré au hasard
 - [ ] Lecture à voix haute des 9 négociations, à trois
-- [ ] Foundry Local et son modèle sur la machine de scène, démarrage à froid en moins de 30 s
+- [x] ~~Foundry Local et son modèle sur la machine de scène~~ : carte 09 non jouée à cette session
+- [ ] Finale WTF-Carte (10) : chaîne Sentry → issue → reproduction → `fixable` → PR rejouée la veille, artefacts prêts à montrer
 - [ ] Deux QR codes, Suède et France (les URL sont fixes : `app-devday-chaos-<région>.azurewebsites.net`)
 - [ ] Cartes imprimées (après une carte test)
 - [ ] Dispositif de salle confirmé avec l'organisation : écrans, micros, micro main pour le tirage

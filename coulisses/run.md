@@ -286,7 +286,7 @@ Rien à écrire dans `main.bicepparam` : le déploiement repose les réglages du
 
 ---
 
-## Carte 09 · Le client veut du on-prem (finale, 32')
+## Carte 09 · Le client veut du on-prem (non jouée à cette session)
 
 Rien dans Azure : le même code tourne sur la machine de scène, avec un modèle local.
 
@@ -317,7 +317,7 @@ dotnet run --project src
 
 ---
 
-## WTF-Carte · Le bug se corrige presque tout seul (bonus)
+## Carte 10 · WTF-Carte : le bug se corrige presque tout seul (finale, 32')
 
 Cette carte montre la chaîne agentique de bout en bout, sans demander au public d'attendre le traitement.
 
