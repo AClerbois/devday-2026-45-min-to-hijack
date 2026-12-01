@@ -7,7 +7,7 @@ Mène : **Adrien** · Vote : **B, la chaîne agentique prend le relais** · Cart
 Un bug apparaît dans l'application :
 
 1. **Sentry** détecte l'erreur, rassemble la stack trace, les événements qui ont précédé le crash et le contexte de version.
-2. L'intégration Sentry appelle l'**API GitHub** et crée une issue d'amorçage avec les labels `sentry` et `needs-reproduction`.
+2. L'intégration Sentry appelle l'**API GitHub** et crée une issue d'amorçage avec le label `needs-reproduction` et un lien vers l'incident Sentry.
 3. L'ouverture de cette issue déclenche le workflow Copilot `wtf-reproduce`, qui tente de **reproduire le bug** dans l'environnement prévu.
 4. Si la reproduction fonctionne, l'agent documente les étapes, joint une **vidéo comme preuve** et ajoute le label `fixable`.
 5. Un second agent surveille ce label, reprend le contexte et crée une **pull request** avec le correctif et les tests.

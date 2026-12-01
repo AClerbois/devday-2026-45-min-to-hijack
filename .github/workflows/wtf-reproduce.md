@@ -5,9 +5,9 @@ labels: [automation, sentry, reproduction]
 
 on:
   issues:
-    types: [opened]
+    types: [labeled]
 
-if: contains(github.event.issue.labels.*.name, 'sentry') && contains(github.event.issue.labels.*.name, 'needs-reproduction')
+if: contains(github.event.issue.labels.*.name, 'needs-reproduction') && contains(github.event.issue.body, 'sentry.io')
 
 permissions:
   contents: read

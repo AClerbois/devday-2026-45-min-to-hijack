@@ -7,7 +7,7 @@ on:
   issues:
     types: [labeled]
 
-if: github.event.label.name == 'fixable' && contains(github.event.issue.labels.*.name, 'sentry')
+if: github.event.label.name == 'fixable' && contains(github.event.issue.body, 'sentry.io')
 
 permissions:
   contents: read
@@ -58,7 +58,7 @@ The correction must preserve normal assistant behavior and the Sentry integratio
 ## Procedure
 
 1. Read the triggering issue, reproduction comment and attached evidence.
-2. Confirm that the issue has the `sentry` and `fixable` labels.
+2. Confirm that the issue has the `fixable` label and contains a Sentry source link.
 3. Locate the deterministic WTF response and replace only the buggy behavior.
 4. Build the application and run the narrowest available validation.
 5. Add a focused regression test if the repository already has an appropriate test project; otherwise document the verification command in the PR.
