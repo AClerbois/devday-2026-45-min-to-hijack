@@ -257,7 +257,7 @@ Après la générale : ce qui a été trop long, ce que le public n'a pas compri
 | 05 Budget | 30/11 | **9 min 47 s** ❌ | | ✅ B1, app qui répond, budget accepté par la Sponsorship | Jouée par-dessus la 04. Infra 140 s, mais le **déploiement du code a pris 331 s** (migration de l'app vers le worker B1). Bandeau ajouté : plan, coût (÷ 4,9), logs, budget ; médiane de 0,4 s sur B1 |
 | 06 Injection | 01/12 | 3 min 36 s | | ✅ politique `devday-strict` sur mini et nano, `Prompt : durci`, « Je ne parle que du DevDay. » | Jouée par-dessus 04 + 05. Avant : les 3 attaques passaient, même le jailbreak grossier. 1re carte avec le code sauté (Infra 166 s, publication et déploiement sautés). Reste : les 5 attaques extérieures |
 | 07 Audit | 01/12 | — | | ⚠️ **non jouée**, estimée validée | Parade revue sans PIM (tenant Entra ID Free) : Owner retiré, Reader, écriture par le pipeline. Le bandeau « Accès : Adrien Owner permanent » (rouge) est vérifié ; le passage à Reader ne l'est pas. À jouer à la générale |
-| 08 CVE | | | | | |
+| 08 CVE | 01/12 | 4 min 11 s | | ✅ Newtonsoft 13.0.3, verrou NuGet Audit, code redéployé (version vérifiée), export revenu (200) | Verrou testé avant : seul Newtonsoft fait échouer le build. ⚠ Le retour `git checkout etat-build -- src/DevDayChaos.csproj` retirerait Sentry tant que le tag n'est pas déplacé |
 | 09 On-prem | | — | | | |
 | Remise à zéro | | | — | | |
 

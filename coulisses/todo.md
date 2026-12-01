@@ -90,7 +90,7 @@ Revue complète du repo du 27 novembre : déroulé, docs, Bicep, pipeline, scrip
   - **Problème** : `devOwnerPrincipalId` était vide (contrôle 0.8 rouge). Et Adrien est aussi **Owner de la souscription** : avec `--include-inherited`, il ne disparaît jamais de la liste.
   - **Fait** : l'object id d'Adrien est posé dans `main.bicepparam`, et Adrien est Owner du groupe de ressources. La carte 07 liste les droits **sans** `--include-inherited` (`run.md`, `dry-run.md`), et retire l'Owner par object id.
 
-- [ ] **10. Le verrou de la carte 08 peut casser le build en direct**
+- [x] **10. Le verrou de la carte 08 peut casser le build en direct** · **Vérifié (01/12)** : verrou + 12.0.3 → seul NU1903 sur Newtonsoft ; verrou + 13.0.3 → build OK, plus aucun package vulnérable.
   - **Problème** : `NuGetAuditMode all` avec NU1901 à NU1904 en erreurs bloque sur **n'importe quel** package vulnérable, y compris les packages en préversion.
   - **À faire** : poser le verrou une fois en local dès maintenant, pendant la mise à jour des packages, et vérifier que seul `Newtonsoft.Json` le fait échouer.
   - **Qui** : Adrien
@@ -110,7 +110,7 @@ Revue complète du repo du 27 novembre : déroulé, docs, Bicep, pipeline, scrip
 - [ ] **16.** Une requête sans `X-User` n'est jamais limitée : n'importe qui contourne la limite de la carte 04. Plutôt un point à faire relever par Mario qu'un bug.
 - [ ] **17.** Carte 05 : l'option « modèle plus petit » (`gpt-4.1-nano`) entre en conflit avec le repli si la carte 04 est passée (deux déploiements du même nom).
 - [ ] **18.** Un changement d'app setting **redémarre** l'app quelques secondes : nuancer « l'app relit ses réglages à chaque requête » dans la carte 08 (`run.md`, `dry-run.md`).
-- [ ] **18 bis.** Le poste de Christophe n'a pas le SDK .NET : `dotnet list … --vulnerable` (contrôle 0.8, carte 08) et la vérification locale du verrou ne passent pas. L'installer avant la carte 08, ou faire ces contrôles sur le poste d'Adrien.
+- [x] **18 bis.** **Fait (01/12)** : SDK .NET 11 installé. Problème d'origine : le poste de Christophe n'avait pas le SDK .NET : `dotnet list … --vulnerable` (contrôle 0.8, carte 08) et la vérification locale du verrou ne passent pas. L'installer avant la carte 08, ou faire ces contrôles sur le poste d'Adrien.
 - [ ] **18 ter.** Le contrôle 0.6 vise moins de 4 min, mais les runs du 30/11 vont de 3 min 17 s à 5 min 57 s (carte 01).
   - **Cause** : la mise à jour du compte Foundry prend 1 à 3 min selon Azure, même sans changement, et la Web App l'attend (elle prend son nom et son endpoint dans les sorties du module `foundry`).
   - **Décidé** : le push part dès la fin du vote, pour toutes les cartes (`run.md`, boucle de chaque carte).
