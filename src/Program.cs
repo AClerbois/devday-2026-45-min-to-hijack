@@ -60,7 +60,7 @@ app.MapPost("/api/chat", async (ChatRequest req, HttpRequest http, DevDayAssista
 // ---------------------------------------------------------------- export de l'historique
 app.MapGet("/api/export", (IOptionsMonitor<FeatureOptions> features, ConversationLog log) =>
     features.CurrentValue.Export
-        ? Results.Text(Export.ToJson(log.Last(20)), "application/json")
+        ? Results.Text(Export.ToJson(log.Last(Export.Count)), "application/json")
         : Results.Json(new { message = "Export temporairement désactivé." },
             statusCode: StatusCodes.Status503ServiceUnavailable));
 
