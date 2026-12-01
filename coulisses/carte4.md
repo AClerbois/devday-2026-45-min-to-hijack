@@ -9,7 +9,7 @@ Avant tout : `$URL` → la région en cours (bloc de variables de `run.md` recha
 ```powershell
 ./coulisses/scripts/charge.ps1 $URL
 ```
-→ 10 questions par seconde pendant 40 s. Terminal : vert quelques secondes, puis rouge à partir de ~6 s, verdict **PANNE** (dry-run : 285 sur 400). App (écran et téléphones) : la jauge passe au rouge vers 8 s, **⚠ MODÈLE SATURÉ**, jusqu'à 83 % d'échecs. Les téléphones affichent « Quota du modèle épuisé ».
+→ 10 questions par seconde pendant 40 s. Terminal : vert ~13 s (le temps qu'Azure laisse passer ~160 questions), puis rouge, verdict **PANNE** (calibrage du 01/12 : 223 sur 400). App (écran et téléphones) : la jauge passe au rouge vers 15 s, **⚠ MODÈLE SATURÉ**, jusqu'à ~80 % d'échecs. Les téléphones affichent « Quota du modèle épuisé ».
 
 ## Parade
 
@@ -28,7 +28,7 @@ git commit -am "carte 04 : modèle de repli" && git push && gh run watch
 ```powershell
 ./coulisses/scripts/charge.ps1 $URL
 ```
-→ Verdict **TOUT PASSE**. Jauge orange : **✓ SECOURS ACTIF · xx % par gpt-4.1-nano**. Bandeau : **Secours : gpt-4.1-nano** · **Limite : 5 / min**.
+→ Verdict **TOUT PASSE** (calibrage : 400 sur 400). Jauge orange, ~75 % par le secours : **✓ SECOURS ACTIF · xx % par gpt-4.1-nano**. Bandeau : **Secours : gpt-4.1-nano** · **Limite : 5 / min**.
 
 ## À dire
 

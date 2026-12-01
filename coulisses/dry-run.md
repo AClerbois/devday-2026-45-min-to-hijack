@@ -260,6 +260,7 @@ Après la générale : ce qui a été trop long, ce que le public n'a pas compri
 | 08 CVE | 01/12 | 4 min 11 s | | ✅ Newtonsoft 13.0.3, verrou NuGet Audit, code redéployé (version vérifiée), export revenu (200) | Verrou testé avant : seul Newtonsoft fait échouer le build. ⚠ Le retour `git checkout etat-build -- src/DevDayChaos.csproj` retirerait Sentry tant que le tag n'est pas déplacé |
 | 09 On-prem | — | — | — | — | Non jouée à cette session (remplacée par la 10) |
 | 10 WTF (finale) | | — | | | |
+| Calibrage 04 | 01/12 | 3 min 43 s (parade) | — | ✅ salle 50 : 149/149 · panne : 223/400 en 429, jauge rouge à 15 s · secours : 400/400, jauge orange ~75 % | Programme complet dans le prompt (~1 250 tokens réels par question) : capacités 200 / 1 000, `charge.ps1` à 10/s |
 | Remise à zéro | 01/12 | Suède 5 min 11 s · France 5 min 36 s | — | ✅ les deux apps en état de départ (clé API, Owner, 12.0.3 vulnérable), France avec sa propre clé | Suppression des 2 groupes 3,2 min, purge des Foundry 3,8 min. Tag `etat-build` sur `d887f52` (parades commentées) |
 
 ### Feu vert pour le jour J

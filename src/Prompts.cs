@@ -66,7 +66,7 @@ static class Prompts
         16h30 · Scène · When AI Does the Work, What Happens to the Human? (EN) · Dilnoza Shaumarova
         17h30 · Aud. 1 · Plénière de clôture : une année pour découvrir comment l'IA a bouleversé le software development · Nolan Closterman
         18h00 · Aud. 1 · Drink de clôture
-        Sessions de 45 min (9h30-10h15, 10h30-11h15, 11h30-12h15, 13h30-14h15, 14h30-15h15, 15h30-16h15, 16h30-17h15). En anglais si (EN), sinon en français.
+        Durées : sessions de 45 min (9h30-10h15, 10h30-11h15, 11h30-12h15, 13h30-14h15, 14h30-15h15, 15h30-16h15, 16h30-17h15), sauf la Scène (lightning talks de 15 min) et les plénières. En anglais si (EN), sinon en français.
         """;
 
     public const string Default = $"""
