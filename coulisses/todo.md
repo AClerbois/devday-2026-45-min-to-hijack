@@ -56,7 +56,7 @@ Revue complète du repo du 27 novembre : déroulé, docs, Bicep, pipeline, scrip
   - **À faire** : vérifier le solde et la date de fin du Sponsorship ; supprimer la France après chaque répétition ; surveiller le crédit jusqu'au 3 décembre. Vérifier aussi que ce type d'abonnement accepte les budgets de la carte 05.
   - **Qui** : Christophe (accès au compte)
 
-- [ ] **6. PIM pour la carte 07**
+- [x] **6. PIM pour la carte 07** · **Tranché (01/12)** : pas de licence possible (tenant Entra ID Free). Parade : Owner retiré, Adrien en Reader (`devReaderPrincipalId`), écriture par le pipeline ; bandeau « Accès ». Reste : ajuster la diapo et le vote de la carte (« droits minimaux, écriture par le pipeline »).
   - **Problème** : PIM demande une licence Entra ID P2 sur le tenant, probablement absente d'un tenant Visual Studio.
   - **À faire** : vérifier la licence. Sinon, remplacer la preuve PIM par une autre (rôle minimal attribué en CLI, par exemple).
   - **Qui** : Christophe

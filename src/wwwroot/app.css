@@ -36,6 +36,7 @@ a.btn:hover { border-color: var(--accent); }
 .traffic.ok .traffic-label { color: #1f9d55; }
 .traffic-latency { margin-left: auto; font-weight: 600; color: var(--ink); }
 .chip.saving { background: #1f9d55; border-color: #1f9d55; color: #fff; }
+.chip.danger { background: #fdecea; border-color: #d92d20; color: #b42318; font-weight: 600; }
 @keyframes traffic-blink { to { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .traffic.saturated .traffic-label { animation: none; } }
 

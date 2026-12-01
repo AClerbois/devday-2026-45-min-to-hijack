@@ -61,6 +61,8 @@ param enablePromptShields bool = false
 // ---------------------------------------------------------------- carte 07 · audit des accès
 @description('Carte 07, PIÈGE du build : object id d\'un humain qui reçoit Owner sur le groupe de ressources. Vide = rien.')
 param devOwnerPrincipalId string = ''
+@description('Carte 07, la parade (sans PIM : tenant Entra ID Free) : object id qui reçoit Reader sur le groupe de ressources. Lecture pour les humains, écriture par le pipeline. Vide = rien.')
+param devReaderPrincipalId string = ''
 
 // ---------------------------------------------------------------- carte 02 · la preuve
 @description('Carte 02 : object id d\'un présentateur autorisé à interroger le modèle depuis son portable (jeton Entra). Foundry vérifie l\'identité avant le réseau : sans ce rôle, on ne voit jamais le 403 « public access is disabled ». Vide = rien.')
@@ -155,6 +157,7 @@ module webapp 'modules/webapp.bicep' = {
     featureFlags: appFeatures
     logRetentionDays: logRetentionDays
     budgetAmount: budgetAmount
+    teamAccess: !empty(devOwnerPrincipalId) ? 'owner' : !empty(devReaderPrincipalId) ? 'reader' : 'none'
   }
 }
 
@@ -167,6 +170,18 @@ resource devOwner 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (!em
     principalId: devOwnerPrincipalId
     principalType: 'User'
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', ownerRoleId)
+  }
+}
+
+// Carte 07, la parade : lecture seule pour l'humain, les changements passent par le pipeline (PR, OIDC)
+var readerRoleId = 'acdd72a7-3385-48ef-bd42-f606fba81ae7'
+
+resource devReader 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (!empty(devReaderPrincipalId)) {
+  name: guid(resourceGroup().id, devReaderPrincipalId, readerRoleId)
+  properties: {
+    principalId: devReaderPrincipalId
+    principalType: 'User'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', readerRoleId)
   }
 }
 

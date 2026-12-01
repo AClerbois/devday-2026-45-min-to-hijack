@@ -231,13 +231,18 @@ az monitor activity-log list -g $RG --offset 1h `
   --query "[].{qui:caller, quoi:operationName.localizedValue}" -o table
 ```
 
-Puis vider la ligne dans `infra/main.bicepparam`, pour que le prochain push ne la recrée pas :
+Puis, dans `infra/main.bicepparam`, remplacer l'Owner par un accès en lecture seule (le prochain push ne recrée pas l'Owner) :
 
 ```bicep
 param devOwnerPrincipalId = ''
+param devReaderPrincipalId = '75d3aefe-042b-4e7a-b7b4-1dee9f4a4235'
 ```
 
-**Dans le portail** : montrer Adrien éligible à Contributor via PIM, au lieu d'Owner permanent.
+```powershell
+git commit -am "carte 07 : lecture seule, écriture par le pipeline" && git push && gh run watch
+```
+
+**Pas de PIM** : le tenant est en Entra ID Free, sans licence P2 possible. Le juste-à-temps sans licence, c'est la PR : les humains lisent, le pipeline écrit. Bandeau : **Accès : Adrien Owner permanent** (rouge) devient **Accès : lecture seule · écriture par le pipeline**.
 
 **À relever** : l'identité du pipeline a « RBAC Administrator » sur toute la souscription. C'est large, et on pourrait le restreindre par condition.
 

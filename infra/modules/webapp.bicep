@@ -17,6 +17,9 @@ param featureFlags object
 @description('Carte 05 : affichés au bandeau (rétention des logs en jours, budget mensuel en euros, 0 = aucun).')
 param logRetentionDays int
 param budgetAmount int
+@description('Carte 07 : affiché au bandeau. « owner » (le piège), « reader » (la parade) ou « none ».')
+@allowed(['owner', 'reader', 'none'])
+param teamAccess string
 
 var integrated = !empty(appSubnetId)
 
@@ -52,6 +55,8 @@ var baseSettings = [
   { name: 'Demo__Plan', value: sku }
   { name: 'Demo__LogRetentionDays', value: string(logRetentionDays) }
   { name: 'Demo__Budget', value: string(budgetAmount) }
+  // Carte 07 : qui a la main sur l'environnement
+  { name: 'Demo__Access', value: teamAccess }
 ]
 
 // Carte 01, le piège : en mode clé, l'app reçoit la clé du Foundry DE SA RÉGION en app setting.

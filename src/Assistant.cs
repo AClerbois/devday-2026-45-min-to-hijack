@@ -317,7 +317,7 @@ static class Visitor
 sealed record AppStatus(
     string Mode, string Region, string? Model, string? FallbackModel, string Auth,
     bool RateLimit, bool PromptGuard, bool Export, bool PrivateNetwork,
-    string? Plan, decimal? PlanEurosPerMonth, int? LogRetentionDays, int Budget,
+    string? Plan, decimal? PlanEurosPerMonth, int? LogRetentionDays, int Budget, string? Access,
     DevDayChaos.Traffic.Snapshot? Load = null)
 {
     // L'empreinte de src/ gravée au build par le pipeline : il compare avant de redéployer le code
@@ -351,6 +351,8 @@ sealed record AppStatus(
         PlanEurosPerMonth: PriceOf(c["Demo:Plan"]),
         LogRetentionDays: int.TryParse(c["Demo:LogRetentionDays"], out var days) ? days : null,
         Budget: int.TryParse(c["Demo:Budget"], out var budget) ? budget : 0,
+        // Carte 07 : « owner » (le piège du build), « reader » (la parade), « none »
+        Access: c["Demo:Access"],
         Load: traffic?.Read());
 
     // La Web App s'appelle app-devday-chaos-<région> : la région se lit dans son nom

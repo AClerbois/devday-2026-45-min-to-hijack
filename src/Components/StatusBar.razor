@@ -81,6 +81,10 @@
         }
         if (s.LogRetentionDays is { } days) yield return ("Logs", $"{days} j", days < 90 ? "on" : null);
         if (s.Budget > 0) yield return ("Budget", $"{s.Budget} €/mois, alertes", "on");
+
+        // Carte 07 : en rouge tant qu'un humain a la main en permanence ; la parade le passe en lecture seule
+        if (s.Access == "owner") yield return ("Accès", "Adrien Owner permanent", "danger");
+        else if (s.Access == "reader") yield return ("Accès", "lecture seule · écriture par le pipeline", "on");
         if (s.Mode == "local") yield return ("Mode", "local", "on");
         if (s.PrivateNetwork) yield return ("Réseau", "privé (private endpoint)", "on");
         if (s.FallbackModel is not null) yield return ("Secours", s.FallbackModel, "on");
