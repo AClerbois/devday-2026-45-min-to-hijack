@@ -13,6 +13,17 @@ using Microsoft.Extensions.Options;
 var builder = WebApplication.CreateBuilder(args);
 var config = builder.Configuration;
 
+var sentryConfig = config.GetSection("Sentry").Get<DevDayChaos.SentryOptions>() ?? new DevDayChaos.SentryOptions();
+builder.UseSentry(options =>
+{
+    options.Dsn = sentryConfig.Dsn;
+    options.Debug = sentryConfig.Debug;
+});
+
+// Charge le manifeste des Static Web Assets hors environnement de publication
+// (blazor.web.js, ai-chat.css et les autres ressources des packages).
+builder.WebHost.UseStaticWebAssets();
+
 builder.Services.Configure<AiOptions>(config.GetSection("Ai"));
 builder.Services.Configure<FeatureOptions>(config.GetSection("Features"));
 builder.Services.AddSingleton<ChatClientProvider>();

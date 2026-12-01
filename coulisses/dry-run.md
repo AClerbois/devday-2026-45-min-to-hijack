@@ -71,7 +71,7 @@ function Ask-App([string]$Question) {
 
 ## 1. Carte par carte
 
-**Au clavier : une fiche par carte**, [`carte1.md`](carte1.md) à [`carte9.md`](carte9.md) (parade, preuve, à dire, retour à `etat-build`). Les tableaux ci-dessous détaillent les vérifications.
+**Au clavier : une fiche par carte**, [`carte1.md`](carte1.md) à [`carte10.md`](carte10.md) (parade, preuve, à dire, retour à `etat-build`). Les tableaux ci-dessous détaillent les vérifications.
 
 Chaque carte se teste **seule, depuis `etat-build`**. Pour chacune : lancer un chrono au moment du « top parade », suivre `run.md`, cocher les vérifications, noter les temps dans le tableau de résultats.
 
@@ -186,6 +186,21 @@ Préparer la liste des attaques à projeter, et vérifier qu'aucune réponse n'e
 | Wi-Fi coupé | L'app locale répond toujours |
 
 Sur **la machine de scène**, pas une autre : même modèle téléchargé, même version de Foundry Local.
+
+---
+
+### WTF-Carte · Chaîne agentique du signal à la PR
+
+| Vérification | Attendu |
+|---|---|
+| Alerte Sentry | Stack trace, version déployée et contexte exploitables |
+| Issue créée par GitHub Automation | Résumé structuré, étapes connues, environnement et lien vers Sentry |
+| Agent de reproduction | Étapes reproductibles et vidéo preuve |
+| Label `fixable` | Ajouté seulement après une reproduction confirmée |
+| Agent de correction | PR liée à l'issue, diff limité et test de régression |
+| Protections | CI obligatoire, droits minimaux, revue humaine, aucune fusion automatique |
+
+Préparer la séquence avant la générale. Au dry-run, chronométrer l'ouverture des artefacts : alerte → issue → vidéo → label → PR en moins de 5 minutes.
 
 ---
 

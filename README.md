@@ -101,7 +101,7 @@ Si la salle vote pour la mauvaise option : « La démocratie a parlé. Voici pou
 
 ## Les cartes chaos
 
-8 cartes dans le paquet, 3 tirées par session. La carte 09 est hors paquet, imposée à la fin.
+8 cartes dans le paquet, 3 tirées par session. La carte 09 est hors paquet, imposée à la fin. La WTF-Carte est une carte bonus qui montre la chaîne agentique complète, de l'alerte Sentry à la pull request.
 
 | # | Carte | Mène | Vote « Qui a raison ? » | Parade | Leçon |
 |---|---|---|---|---|---|
@@ -114,10 +114,13 @@ Si la salle vote pour la mauvaise option : « La démocratie a parlé. Voici pou
 | 07 | Audit des accès demain matin | Christophe, Mario en auditeur | A « Owner permanent » · **B « droits juste à temps »** | Owner retiré, rôles minimaux, PIM, preuve exportée | Le moindre privilège, c'est facile au jour 1 et douloureux au jour 300. |
 | 08 | Une CVE zero-day vient de tomber | Mario, Adrien au clavier | A « on attend le correctif » · B « on coupe tout » → **on mesure et on mitige** | Inventaire des dépendances, fonction coupée, correctif, build bloqué si vulnérable | Le jour d'une CVE, la seule question est : suis-je touché ? |
 | **09** | **Le client veut finalement du on-prem** (finale) | Les trois | A « on reste dans le cloud » · B « on rapatrie tout » → **les deux, c'est le même code** | Même code en local avec Foundry Local, Wi-Fi coupé, l'app répond | La portabilité se décide à la première ligne de code. |
+| **WTF** | **Le bug se corrige presque tout seul** (bonus) | Adrien | A « on reprend le dossier à la main » · **B « la chaîne agentique prend le relais »** | Sentry signale le bug, GitHub Automation crée l'issue, un agent reproduit et filme, le label `fixable` déclenche un agent qui ouvre la PR | Une chaîne agentique n'est utile que si chaque agent transmet une preuve vérifiable au suivant. |
 
 La carte 08 est une **simulation annoncée comme telle** : une vraie CVE, déjà connue (`Newtonsoft.Json 12.0.3`, CVE-2024-21907), plantée volontairement au build.
 
 La carte 09 tombe bien : souveraineté et rapatriement sont dans toutes les têtes, et Microsoft propose lui-même ce scénario (cloud privé souverain sur Azure Local, Foundry Local pour l'inférence en local). Nuance à placer au débrief : **souverain ne veut pas dire on-prem, et on-prem ne veut pas dire sûr.**
+
+La WTF-Carte ne supprime ni la revue ni la responsabilité humaine : elle automatise la reconstruction du contexte, la reproduction et la proposition de correctif. Le passage au label `fixable` est la frontière entre « bug signalé » et « bug démontré, prêt à être pris en charge ».
 
 Le détail de chaque carte (négociation, étapes, prérequis, enchaînements délicats) est dans les notes des diapos masquées du deck, et les commandes sont dans `coulisses/run.md`.
 

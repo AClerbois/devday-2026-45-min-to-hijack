@@ -317,6 +317,30 @@ dotnet run --project src
 
 ---
 
+## WTF-Carte · Le bug se corrige presque tout seul (bonus)
+
+Cette carte montre la chaîne agentique de bout en bout, sans demander au public d'attendre le traitement.
+
+1. Ouvrir l'alerte **Sentry** qui contient le bug, son stack trace et la version déployée.
+2. Montrer l'**issue GitHub créée par l'automation**, avec le contexte d'incident déjà structuré.
+3. Ouvrir le commentaire et la vidéo de l'agent de reproduction. L'agent doit avoir identifié un environnement et des étapes fiables.
+4. Montrer le label `fixable`, posé seulement après la reproduction.
+5. Ouvrir la **PR créée par l'agent de correction**, ses tests et son lien vers l'issue.
+
+```powershell
+gh issue list --label sentry --state open
+gh issue list --label fixable --state open
+gh pr list --state open
+```
+
+**Garde-fous** : reproduction isolée, droits minimaux, CI obligatoire, revue humaine et aucune fusion automatique.
+
+**À dire** : « Le label `fixable` est un contrat : le bug n'est pas seulement signalé, il est prouvé. Une chaîne agentique n'est utile que si chaque agent transmet une preuve vérifiable au suivant. »
+
+> Si le traitement prend plus que le créneau, préparer la chaîne avant la session et rejouer uniquement la lecture des artefacts. Ne jamais fusionner la PR de démonstration en direct.
+
+---
+
 ## Après la session, ou entre deux répétitions
 
 Tout remettre dans l'état du build :
