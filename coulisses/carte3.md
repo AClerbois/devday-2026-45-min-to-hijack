@@ -20,7 +20,7 @@ var region = 'francecentral'               // carte 03
 ```powershell
 git commit -am "carte 03 : bascule en France" && git push && gh run watch
 ```
-→ Run vert, étape « Région : francecentral ». ⏱ noter la durée.
+→ Run vert, étape « Région : francecentral ». ⏱ noter la durée. Pendant le run : la France tourne depuis la veille (*warm standby*), le pipeline n'y pousse que ce qui a changé, parades déjà jouées comprises. C'est ce qui tient dans les 5 minutes, sans attente de propagation des droits si la carte 01 est passée.
 
 ## Preuve
 

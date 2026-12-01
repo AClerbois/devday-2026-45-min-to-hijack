@@ -35,7 +35,7 @@ az webapp config appsettings set -g $RG -n $APP --settings Features__Export=fals
 ```powershell
 git commit -am "carte 08 : correctif + build bloqué si vulnérable" && git push && gh run watch
 ```
-→ Le Bicep repose `Features__Export=true` : l'export revient avec le package corrigé.
+→ Le Bicep repose `Features__Export=true` : l'export revient avec le package corrigé. ⚠ L'infra se déploie avant le code : pendant ~1 min, l'export revient actif avec l'ancien package. Pour l'éviter : `param featureFlags = { Export: false }` dans `main.bicepparam` le temps du commit.
 
 ## Preuve
 

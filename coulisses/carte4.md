@@ -21,7 +21,7 @@ param fallbackModelVersion = '2025-04-14'
 ```powershell
 git commit -am "carte 04 : modèle de repli" && git push && gh run watch
 ```
-⏱ noter la durée du run (dry-run : 4,2 min).
+⏱ noter la durée du run (dry-run : 3 min 48 s). Pendant le run : un **autre** modèle, car le quota est compté par modèle ; le code du repli et de la limite par spectateur est déjà dans l'app, le Bicep l'allume (`Ai__FallbackModel`, `Features__RateLimit=true`).
 
 ## Preuve
 

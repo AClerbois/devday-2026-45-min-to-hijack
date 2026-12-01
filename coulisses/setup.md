@@ -42,7 +42,8 @@ devday-chaos/
 ├─ coulisses/                  ce qui ne se projette pas
 │  ├─ README.md                le détail du Bicep et ses pièges
 │  ├─ setup.md                 ce fichier
-│  ├─ run.md                   le jeu, carte par carte
+│  ├─ run.md                   le conducteur de la session
+│  ├─ carte1.md … carte10.md   une fiche par carte
 │  ├─ dry-run.md               valider chaque scénario avant le jour J
 │  └─ scripts/
 │     ├─ setup-oidc.ps1
@@ -86,7 +87,7 @@ devday-chaos/
 | `Features:PromptGuard` | `false` (build) · `true` | 06 | Prompt système cadré + filtre de sortie (refuser hors sujet, ne pas répéter ses instructions) |
 | `Features:Export` | `true` (build) · `false` | 08 | La fonctionnalité qui utilise le package vulnérable : `false` la coupe |
 
-Et une API : `POST /api/chat` avec `{"question": "..."}`, utilisée par les preuves de `run.md` et par `coulisses/scripts/charge.ps1`. Plus `GET /api/status` (l'état affiché par le bandeau) et `GET /api/export`.
+Et une API : `POST /api/chat` avec `{"question": "..."}`, utilisée par les preuves des fiches (`Ask-App`) et par `coulisses/scripts/charge.ps1`. Plus `GET /api/status` (l'état affiché par le bandeau) et `GET /api/export`.
 
 La limite par spectateur repose, dans la page, sur un cookie `devday-uid` (un identifiant par navigateur) et, pour l'API, sur l'en-tête `X-User` ; une requête d'API sans `X-User` n'est pas limitée. La région affichée se lit dans le nom de la Web App (`app-devday-chaos-<région>`).
 

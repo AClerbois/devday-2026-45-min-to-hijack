@@ -10,7 +10,8 @@ Par **Adrien Clerbois** (le dev), **Christophe Troessaert** (l'architecte) et **
 |---|---|
 | `README.md` | La session : concept, déroulé, cartes, architecture (ce fichier) |
 | `coulisses/setup.md` | Mettre en place la plateforme, une fois |
-| `coulisses/run.md` | Les commandes de chaque carte, pendant la session |
+| `coulisses/run.md` | Le conducteur de la session : avant d'entrer en scène, variables, boucle des cartes, remise à zéro |
+| `coulisses/carte1.md` … `carte10.md` | Une fiche par carte, à suivre au clavier : parade, preuve, à dire, retour |
 | `coulisses/dry-run.md` | Valider chaque scénario avant le jour J : vérifications, durées, résultats |
 | `coulisses/todo.md` | Ce qui reste à corriger avant le jour J, par priorité |
 | `coulisses/scripts/` | Identité du pipeline, vérification du quota, charge de la carte 04 |
@@ -122,7 +123,7 @@ La carte 08 est une **simulation annoncée comme telle** : une vraie CVE, déjà
 
 La WTF-Carte ne supprime ni la revue ni la responsabilité humaine : elle automatise la reconstruction du contexte, la reproduction et la proposition de correctif. Le passage au label `fixable` est la frontière entre « bug signalé » et « bug démontré, prêt à être pris en charge ».
 
-Le détail de chaque carte (négociation, étapes, prérequis, enchaînements délicats) est dans les notes des diapos masquées du deck, et les commandes sont dans `coulisses/run.md`.
+Le détail de chaque carte (négociation, étapes, prérequis, enchaînements délicats) est dans les notes des diapos masquées du deck, et les commandes sont dans les fiches `coulisses/carte1.md` à `carte10.md` (le fil de la session : `coulisses/run.md`).
 
 ---
 
@@ -204,7 +205,8 @@ infra/
 coulisses/
 ├─ README.md           le détail du Bicep et ses pièges
 ├─ setup.md            mise en place, une fois
-├─ run.md              les commandes de chaque carte
+├─ run.md              le conducteur de la session
+├─ carte1.md … carte10.md   une fiche par carte, à suivre au clavier
 ├─ dry-run.md          valider chaque scénario avant le jour J
 └─ scripts/
    ├─ setup-oidc.ps1   une fois : identité du pipeline

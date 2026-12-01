@@ -34,7 +34,7 @@ param enablePrivate = true
 ```powershell
 git commit -am "carte 02 : Foundry en privé" && git push && gh run watch
 ```
-⏱ noter la durée du run (dry-run : 5 min 40 s).
+⏱ noter la durée du run (dry-run : 5 min 40 s). Pendant le run : le Bicep crée le VNet, le private endpoint et les 3 zones DNS privées, intègre la Web App au VNet et coupe l'accès public de Foundry.
 
 ## Preuve
 

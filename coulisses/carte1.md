@@ -49,6 +49,7 @@ Ask-App "Où a lieu le DevDay ?"
 
 - « C'est le prix de la correction en urgence. Prévue dès le départ, elle n'aurait rien coûté. »
 - « La clé reste dans l'historique git : elle est brûlée pour toujours. »
+- « L'identité managée et son rôle existaient depuis le build : la propagation des droits prend plusieurs minutes, impossible en direct. »
 - **Leçon** : « Le meilleur secret, c'est celui qui n'existe pas. »
 
 ## Retour à `etat-build`

@@ -104,7 +104,7 @@ Revue complète du repo du 27 novembre : déroulé, docs, Bicep, pipeline, scrip
 ## Mineurs
 
 - [ ] **12.** `setup.md` donne `coulisses/qr/QR_*.png`, alors que les fichiers sont dans `coulisses/`.
-- [ ] **13.** Anciens noms à corriger : `cd devday-chaos` (`run.md`), `gh repo create devday-chaos` et `devday-chaos-infra.zip` (`setup.md`). Le repo s'appelle `devday-2026`.
+- [ ] **13.** Anciens noms à corriger (`run.md` corrigé le 01/12) : `gh repo create devday-chaos` et `devday-chaos-infra.zip` (`setup.md`). Le repo s'appelle `devday-2026`.
 - [ ] **14.** Une réponse bloquée par le filtre côté réponse arrive en 200 avec un texte vide : la page affiche « Erreur 200 ». Afficher un message à la place (`src/Program.cs`).
 - [ ] **15.** `/api/export` montre à tout le monde les 20 dernières questions de la salle. Ne pas le projeter sans regarder ; éventuellement tronquer les questions.
 - [ ] **16.** Une requête sans `X-User` n'est jamais limitée : n'importe qui contourne la limite de la carte 04. Plutôt un point à faire relever par Mario qu'un bug.

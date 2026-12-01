@@ -24,7 +24,7 @@ param enablePromptShields = true
 ```powershell
 git commit -am "carte 06 : défense en couches" && git push && gh run watch
 ```
-⏱ noter la durée du run.
+⏱ noter la durée du run (dry-run : 3 min 36 s). Pendant le run : le même paramètre pose la politique stricte de Foundry et allume le garde-fou du code (`Features__PromptGuard=true`) : prompt cadré et filtre de sortie.
 
 ## Preuve
 

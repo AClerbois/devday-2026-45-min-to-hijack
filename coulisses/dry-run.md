@@ -2,7 +2,7 @@
 
 Objectif : arriver le 3 décembre en sachant que **chaque carte marche, dans n'importe quel ordre, et tient dans son créneau**. On ne découvre rien sur scène.
 
-Le dry-run se fait sur la vraie souscription de démo, avec la vraie app, en suivant `run.md`. Ce fichier ajoute ce que `run.md` ne dit pas : **quoi vérifier, ce qu'on doit voir, et combien de temps ça a pris**.
+Le dry-run se fait sur la vraie souscription de démo, avec la vraie app, en suivant `run.md` et les fiches des cartes. Ce fichier ajoute ce qu'elles ne disent pas : **quoi vérifier, ce qu'on doit voir, et combien de temps ça a pris**.
 
 ---
 
@@ -28,7 +28,7 @@ gh run list -L 1                         # le dernier run est vert
 git describe --tags                      # on part bien de etat-build
 ```
 
-Puis charger les variables (bloc du début de `run.md`), et ces trois raccourcis, utilisés dans tout ce fichier :
+Puis charger les variables et les raccourcis `Ask-App` et `Show-Reglages` (bloc de `run.md`). Ce fichier en ajoute un, `Show-DureeRun` (les deux autres ci-dessous sont les mêmes que dans `run.md`) :
 
 ```powershell
 # Les réglages de l'app posés par le Bicep : la preuve de chaque carte
@@ -73,7 +73,7 @@ function Ask-App([string]$Question) {
 
 **Au clavier : une fiche par carte**, [`carte1.md`](carte1.md) à [`carte10.md`](carte10.md) (parade, preuve, à dire, retour à `etat-build`). Les tableaux ci-dessous détaillent les vérifications.
 
-Chaque carte se teste **seule, depuis `etat-build`**. Pour chacune : lancer un chrono au moment du « top parade », suivre `run.md`, cocher les vérifications, noter les temps dans le tableau de résultats.
+Chaque carte se teste **seule, depuis `etat-build`**. Pour chacune : lancer un chrono au moment du « top parade », suivre sa fiche, cocher les vérifications, noter les temps dans le tableau de résultats.
 
 Pour revenir à `etat-build` entre deux cartes sans tout remettre à zéro : recommenter le bloc de la carte dans `main.bicepparam` (et remettre la ligne « build »), push, et défaire à la main ce qui est hors Bicep (indiqué pour chaque carte). En répétition, on peut aussi empiler les cartes et ne remettre à zéro qu'à la fin.
 
@@ -84,7 +84,7 @@ Pour revenir à `etat-build` entre deux cartes sans tout remettre à zéro : rec
 | Avant | `Show-Reglages` | `Ai__Auth=key` |
 | Un seul push : `useManagedIdentity = true` + `disableLocalAuth = true` + clé retirée de `appsettings.json` | `Show-Reglages` puis `Ask-App "test"` | `Ai__Auth=identity`, l'app répond à la fin du déploiement |
 | Pendant le déploiement | `Ask-App "test"` toutes les 10 s | **Mesurer la fenêtre d'erreurs** : environ une minute attendue |
-| Régénération des clés | `curl.exe` de `run.md` avec l'ancienne clé | `401` |
+| Régénération des clés | `Ask-Fuite` de `carte1.md`, avec l'ancienne clé | `Refusé : HTTP 401` |
 | Après | `az cognitiveservices account show -g $RG -n $FDY --query properties.disableLocalAuth` | `true`, et l'app répond toujours |
 
 À noter : **durée de la fenêtre d'erreurs**, et durée totale de la parade (≤ 5 min). Après la carte, `Show-Reglages` ne doit plus montrer `Ai__Key`. **Hors Bicep à défaire** : retirer les deux lignes de `main.bicepparam` et pousser (l'app repasse en clé avec la clé de la région) ; recoller la clé dans `appsettings.json` est facultatif.
@@ -157,7 +157,7 @@ Préparer la liste des attaques à projeter, et vérifier qu'aucune réponse n'e
 | Étape | Vérification | Attendu |
 |---|---|---|
 | Avant | `az role assignment list -g $RG -o table` (sans `--include-inherited` : Adrien est aussi Owner de la souscription) | Adrien Owner permanent |
-| Parade | Commandes de `run.md` | `audit-acces.json` créé, le journal d'activité lisible à l'écran |
+| Parade | Commandes de `carte7.md` | `audit-acces.json` créé, le journal d'activité lisible à l'écran |
 | Après | La même liste | Adrien n'est plus Owner |
 | Après | Push avec `devOwnerPrincipalId = ''` et `devReaderPrincipalId` | Adrien **ne revient pas** en Owner, il est **Reader** |
 | Bandeau | Ouvrir l'app | **Accès : Adrien Owner permanent** (rouge) → **Accès : lecture seule · écriture par le pipeline** |
@@ -170,7 +170,7 @@ Préparer la liste des attaques à projeter, et vérifier qu'aucune réponse n'e
 |---|---|---|
 | Avant | `dotnet list src package --vulnerable --include-transitive` | `Newtonsoft.Json 12.0.3`, CVE-2024-21907 |
 | Mitigation (CLI, sans déploiement) | `az webapp config appsettings set … Features__Export=false`, puis la fonction Export dans l'app | En **quelques secondes** : `Export : désactivé` au bandeau, l'export est coupé proprement |
-| Correctif (un seul commit) | Version montée et verrou NuGet Audit (`run.md`) | Le build passe, plus aucun package vulnérable, `Features__Export=True` reposé par le Bicep |
+| Correctif (un seul commit) | Version montée et verrou NuGet Audit (`carte8.md`) | Le build passe, plus aucun package vulnérable, `Features__Export=True` reposé par le Bicep |
 | Pendant le déploiement | L'export toutes les 10 s | Mesurer la fenêtre où l'export revient avec l'ancien package (infra avant code) |
 | Verrou | En local, remettre `12.0.3` et `dotnet build src` | **Le build échoue** : la preuve que le verrou marche |
 
@@ -181,7 +181,7 @@ Préparer la liste des attaques à projeter, et vérifier qu'aucune réponse n'e
 | Vérification | Attendu |
 |---|---|
 | Démarrage à froid de Foundry Local (`foundry service status`) | **< 30 s** |
-| `dotnet run --project src` avec les variables de `run.md` | L'app locale répond |
+| `dotnet run --project src` avec les variables de `carte9.md` | L'app locale répond |
 | Même question à l'app cloud et à l'app locale, côte à côte | Les deux répondent ; l'écart de qualité est assumable à l'écran |
 | Wi-Fi coupé | L'app locale répond toujours |
 
