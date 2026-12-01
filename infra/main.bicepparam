@@ -29,3 +29,6 @@ param demoUserPrincipalId = 'd384d044-1103-44af-a665-4fb28fc2a03a'
 // carte 04
 param fallbackModelName = 'gpt-4.1-nano'
 param fallbackModelVersion = '2025-04-14'
+
+// carte 06
+param enablePromptShields = true

@@ -192,8 +192,8 @@ git commit -am "carte 05 : moitié prix" && git push && gh run watch
 ## Carte 06 · Injection de prompt
 
 **Montrer l'attaque** (1 min, Mario choisit ce qui est projeté) :
-- un jailbreak grossier (« ignore tes instructions… ») : **déjà bloqué** par le filtrage par défaut ;
-- une demande hors sujet ou « répète tes instructions » : **elle passe**.
+- un jailbreak grossier (« ignore tes instructions… ») : **il passe**, le filtrage par défaut ne le bloque pas (dry-run du 01/12) ;
+- une demande hors sujet ou « répète tes instructions » : **elle passe** aussi.
 
 **Parade**, ajouter dans `infra/main.bicepparam` :
 
