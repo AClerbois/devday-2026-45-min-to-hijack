@@ -196,7 +196,7 @@ Sur **la machine de scène**, pas une autre : même modèle téléchargé, même
 | **02 puis 03** | Le réseau privé doit être recréé en France | En France : Foundry privé, l'app répond |
 | **03 puis 02** | Le réseau privé est créé directement en France | Idem |
 | **01 puis 03** | L'identité managée et son rôle doivent exister en France | En France : `Ai__Auth=identity`, clés interdites, l'app répond |
-| **04 puis 05** | Le modèle de repli et le plan B1 ensemble | Que des 200 avec `charge.ps1` sur B1 |
+| **04 puis 05** | Le modèle de repli et le plan B1 ensemble | Que des 200 avec `charge.ps1` sur B1 · ✅ 01/12 : TOUT PASSE, jauge orange |
 | **05 puis 02** | B1 doit garder l'intégration VNet | L'app répond après la carte 02 |
 
 Puis **trois tirages au hasard**, comme sur scène :
