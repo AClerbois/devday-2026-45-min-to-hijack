@@ -13,6 +13,7 @@ Par **Adrien Clerbois** (le dev), **Christophe Troessaert** (l'architecte) et **
 | `coulisses/run.md` | Les commandes de chaque carte, pendant la session |
 | `coulisses/dry-run.md` | Valider chaque scénario avant le jour J : vérifications, durées, résultats |
 | `coulisses/todo.md` | Ce qui reste à corriger avant le jour J, par priorité |
+| `coulisses/copilot-automations.md` | WTF-Carte : Copilot Automations face à `gh aw`, ce qui bloque, plan de branchement |
 | `coulisses/scripts/` | Identité du pipeline, vérification du quota, charge de la carte 04 |
 | `coulisses/README.md` | Le détail du Bicep et ses pièges |
 
