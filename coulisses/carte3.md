@@ -12,9 +12,10 @@ az webapp stop -g rg-devday-2026-devsecops-talk-swedencentral -n app-devday-chao
 ```
 → Suède hors ligne.
 
-`infra/main.bicepparam`, changer **une ligne** (la projeter) :
+`infra/main.bicepparam`, bloc carte 03 : **commenter** la ligne `build`, **décommenter** la ligne de la carte (projeter le diff) :
 ```bicep
-var region = 'francecentral'
+// var region = 'swedencentral'            // build
+var region = 'francecentral'               // carte 03
 ```
 ```powershell
 git commit -am "carte 03 : bascule en France" && git push && gh run watch
@@ -40,7 +41,9 @@ Ask-App "Où a lieu le DevDay ?"
 
 ```powershell
 az webapp start -g rg-devday-2026-devsecops-talk-swedencentral -n app-devday-chaos-swedencentral
-git checkout etat-build -- :/infra/main.bicepparam
-git commit -am "retour etat-build" && git push && gh run watch
+```
+Remettre la ligne `build` et recommenter celle de la carte, puis :
+```powershell
+git commit -am "retour carte 03" && git push && gh run watch
 ```
 Relancer le bloc de variables. ⚠ Tant que la région vaut `francecentral`, chaque push part en France.

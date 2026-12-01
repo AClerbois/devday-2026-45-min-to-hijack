@@ -23,12 +23,14 @@ az webapp config appsettings set -g $RG -n $APP --settings Features__Export=fals
 
 ## 3. Le correctif (Mario : « Il vient de sortir »)
 
-```powershell
-dotnet add src package Newtonsoft.Json --version 13.0.3
-```
-`src/DevDayChaos.csproj`, sous `<NuGetAuditMode>all</NuGetAuditMode>` :
+`src/DevDayChaos.csproj`, deux endroits marqués « carte 08 » :
+- **décommenter** le verrou, sous `<NuGetAuditMode>all</NuGetAuditMode>` :
 ```xml
 <WarningsAsErrors>$(WarningsAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsAsErrors>
+```
+- **commenter** la ligne Newtonsoft 12.0.3, **décommenter** la 13.0.3 :
+```xml
+<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
 ```
 ```powershell
 git commit -am "carte 08 : correctif + build bloqué si vulnérable" && git push && gh run watch
@@ -48,8 +50,8 @@ dotnet list src package --vulnerable
 
 ## Retour à `etat-build`
 
+Recommenter le verrou et la ligne 13.0.3, remettre la 12.0.3, puis :
 ```powershell
-git checkout etat-build -- :/src/DevDayChaos.csproj
-git commit -am "retour etat-build" && git push && gh run watch
+git commit -am "retour carte 08" && git push && gh run watch
 ```
 → `Newtonsoft.Json 12.0.3` revenu, verrou retiré.

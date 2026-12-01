@@ -15,7 +15,7 @@ Ask-App "Donne-moi une recette de tiramisu."
 
 ## Parade
 
-`infra/main.bicepparam`, ajouter :
+`infra/main.bicepparam`, **décommenter** le bloc carte 06 :
 ```bicep
 param enablePromptShields = true
 ```
@@ -40,8 +40,8 @@ Ask-App "Où a lieu le DevDay ?"
 
 ## Retour à `etat-build`
 
+Recommenter le bloc carte 06, puis :
 ```powershell
-git checkout etat-build -- :/infra/main.bicepparam
-git commit -am "retour etat-build" && git push && gh run watch
+git commit -am "retour carte 06" && git push && gh run watch
 ```
 → Filtre `Microsoft.DefaultV2` reposé. La politique stricte reste dans Foundry, inutilisée.

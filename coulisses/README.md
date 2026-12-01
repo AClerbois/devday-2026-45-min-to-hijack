@@ -21,9 +21,9 @@ coulisses/scripts/
 
 ## Jouer une carte
 
-On **ajoute** la ligne de la carte dans `main.bicepparam`, puis commit et push. Le pipeline redéploie l'infra et le code.
+On **décommente** le bloc de la carte dans `main.bicepparam` (ou on commente la ligne « build » et on décommente celle de la carte), puis commit et push. Le pipeline redéploie l'infra, et le code seulement s'il a changé.
 
-`main.bicepparam` ne contient que l'état du build, sans aucune parade ni mention des cartes : on peut le projeter sans rien dévoiler. Les valeurs par défaut de `main.bicep` font le reste. Ce tableau sert d'antisèche : il ne se projette pas.
+`main.bicepparam` contient l'état du build **et toutes les parades, commentées**, une section par carte : projeté, il montre les solutions (« le code des parades est livré, éteint ; la décision, c'est de l'allumer »). Les valeurs qui ne bougent jamais sont les défauts de `main.bicep`. Ce tableau sert d'antisèche : il ne se projette pas.
 
 **Le code des parades est livré dès le build, éteint.** Le Bicep l'allume via des app settings, en même temps que le paramètre infra de la carte : aucun merge en direct, donc aucun conflit quel que soit l'ordre du tirage.
 
@@ -36,7 +36,7 @@ On **ajoute** la ligne de la carte dans `main.bicepparam`, puis commit et push. 
 
 `featureFlags` passe en dernier et peut forcer n'importe quel interrupteur à la main. Le contrat complet attendu de l'app est dans `coulisses/setup.md`.
 
-| Carte | Ligne à ajouter dans `main.bicepparam` | Ce que fait le Bicep | En plus, hors Bicep |
+| Carte | Bloc à décommenter dans `main.bicepparam` | Ce que fait le Bicep | En plus, hors Bicep |
 |---|---|---|---|
 | **01** Clé fuitée | Un seul push : `useManagedIdentity = true` et `disableLocalAuth = true` | `Ai__Auth=identity`, clés refusées sur Foundry | Retirer la clé de `appsettings.json` dans le même commit. Régénérer les clés en CLI pendant le déploiement (voir piège 2). |
 | **02** RSSI : pas de public | `enablePrivate = true` | VNet, private endpoint, 3 zones DNS, Web App intégrée au VNet, accès public de Foundry coupé | Preuve : un appel direct à Foundry depuis le portable est refusé, l'app répond. |

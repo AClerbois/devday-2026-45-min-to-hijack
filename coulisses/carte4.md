@@ -13,7 +13,7 @@ Avant tout : `$URL` → la région en cours (bloc de variables de `run.md` recha
 
 ## Parade
 
-`infra/main.bicepparam`, ajouter :
+`infra/main.bicepparam`, **décommenter** le bloc carte 04 :
 ```bicep
 param fallbackModelName = 'gpt-4.1-nano'
 param fallbackModelVersion = '2025-04-14'
@@ -37,8 +37,8 @@ git commit -am "carte 04 : modèle de repli" && git push && gh run watch
 
 ## Retour à `etat-build`
 
+Recommenter le bloc carte 04, puis :
 ```powershell
-git checkout etat-build -- :/infra/main.bicepparam
-git commit -am "retour etat-build" && git push && gh run watch
+git commit -am "retour carte 04" && git push && gh run watch
 az cognitiveservices account deployment delete -g $RG -n $FDY --deployment-name gpt-4.1-nano
 ```

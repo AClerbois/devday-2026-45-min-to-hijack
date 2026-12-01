@@ -27,7 +27,7 @@ Ask-Foundry "Où a lieu le DevDay ?"
 
 ## Parade
 
-`infra/main.bicepparam`, ajouter :
+`infra/main.bicepparam`, **décommenter** le bloc carte 02 :
 ```bicep
 param enablePrivate = true
 ```
@@ -54,9 +54,9 @@ Ask-Foundry "Où a lieu le DevDay ?"
 
 ## Retour à `etat-build`
 
+Recommenter le bloc carte 02, puis :
 ```powershell
-git checkout etat-build -- :/infra/main.bicepparam
-git commit -am "retour etat-build" && git push && gh run watch
+git commit -am "retour carte 02" && git push && gh run watch
 ```
 → `Enabled`, `Ask-Foundry` répond de nouveau. Le VNet, le private endpoint et le CNAME `privatelink` restent en place (mode incrémental) : la preuve DNS ne marche qu'une fois, sur un Foundry neuf.
 

@@ -1,8 +1,8 @@
 // DevDay 2026 · « 60 minutes chrono » · infra de démo
 // Une Web App (App Service Linux, .NET) + une ressource Azure AI Foundry (projet + modèles).
-// Chaque carte chaos se joue en AJOUTANT une ligne dans main.bicepparam, puis push.
-// Les valeurs par défaut ci-dessous sont l'état du build : main.bicepparam ne contient aucune parade
-// (rien ne trahit les cartes s'il est projeté). Ne pas changer ces défauts : ajouter la ligne dans le bicepparam.
+// Chaque carte chaos se joue dans main.bicepparam, où sa parade est déjà écrite et commentée :
+// on décommente son bloc (ou on commente la ligne « build » et décommente celle de la carte), puis push.
+// Les défauts ci-dessous portent ce qui ne bouge jamais (modèle, capacités, rôle de démo).
 
 targetScope = 'resourceGroup'
 
@@ -66,7 +66,7 @@ param devReaderPrincipalId string = ''
 
 // ---------------------------------------------------------------- carte 02 · la preuve
 @description('Carte 02 : object id d\'un présentateur autorisé à interroger le modèle depuis son portable (jeton Entra). Foundry vérifie l\'identité avant le réseau : sans ce rôle, on ne voit jamais le 403 « public access is disabled ». Vide = rien.')
-param demoUserPrincipalId string = ''
+param demoUserPrincipalId string = 'd384d044-1103-44af-a665-4fb28fc2a03a'   // Christophe
 
 // ---------------------------------------------------------------- carte 08 · CVE zero-day
 @description('Carte 08 : interrupteurs de fonctionnalités, injectés en app settings Features__<nom>.')

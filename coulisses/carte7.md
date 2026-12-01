@@ -20,10 +20,11 @@ Retirer l'Owner tout de suite (vider la ligne du Bicep ne suffit pas : le mode i
 az role assignment delete --assignee 75d3aefe-042b-4e7a-b7b4-1dee9f4a4235 --role Owner -g $RG
 ```
 
-`infra/main.bicepparam`, remplacer la ligne de l'Owner :
+`infra/main.bicepparam`, bloc carte 07 : **commenter** la ligne `build` (le piège), **décommenter** les deux lignes de la carte :
 ```bicep
-param devOwnerPrincipalId = ''
-param devReaderPrincipalId = '75d3aefe-042b-4e7a-b7b4-1dee9f4a4235'
+// param devOwnerPrincipalId = '75d3aefe-042b-4e7a-b7b4-1dee9f4a4235'       // build : le piège, Adrien Owner
+param devOwnerPrincipalId = ''                                              // carte 07
+param devReaderPrincipalId = '75d3aefe-042b-4e7a-b7b4-1dee9f4a4235'         // carte 07
 ```
 ```powershell
 git commit -am "carte 07 : lecture seule, écriture par le pipeline" && git push && gh run watch
@@ -47,9 +48,9 @@ az monitor activity-log list -g $RG --offset 1h --query "[].{qui:caller, quoi:op
 
 ## Retour à `etat-build`
 
+Remettre la ligne `build`, recommenter celles de la carte, puis :
 ```powershell
-git checkout etat-build -- :/infra/main.bicepparam
-git commit -am "retour etat-build" && git push && gh run watch
+git commit -am "retour carte 07" && git push && gh run watch
 Remove-Item audit-acces.json
 ```
 → Adrien est de nouveau Owner. Le rôle Reader reste en place (mode incrémental) : sans effet.

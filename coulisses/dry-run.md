@@ -75,7 +75,7 @@ function Ask-App([string]$Question) {
 
 Chaque carte se teste **seule, depuis `etat-build`**. Pour chacune : lancer un chrono au moment du « top parade », suivre `run.md`, cocher les vérifications, noter les temps dans le tableau de résultats.
 
-Pour revenir à `etat-build` entre deux cartes sans tout remettre à zéro : annuler la ligne ajoutée dans `main.bicepparam`, push, et défaire à la main ce qui est hors Bicep (indiqué pour chaque carte).
+Pour revenir à `etat-build` entre deux cartes sans tout remettre à zéro : recommenter le bloc de la carte dans `main.bicepparam` (et remettre la ligne « build »), push, et défaire à la main ce qui est hors Bicep (indiqué pour chaque carte). En répétition, on peut aussi empiler les cartes et ne remettre à zéro qu'à la fin.
 
 ### Carte 01 · Clé fuitée
 

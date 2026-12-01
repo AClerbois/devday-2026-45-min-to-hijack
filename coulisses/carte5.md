@@ -8,12 +8,14 @@ Avant : montrer le bandeau, **Plan : P0v3 · ≈ 58 €/mois**, **Logs : 90 j**,
 
 ## Parade
 
-`infra/main.bicepparam`, modifier les lignes « Hébergement » et ajouter le budget :
+`infra/main.bicepparam`, bloc carte 05 : **commenter** les deux lignes `build`, **décommenter** les quatre lignes de la carte :
 ```bicep
-param appSku = 'B1'
-param logRetentionDays = 30
-param budgetAmount = 50
-param budgetEmails = [ 'christophe@sparkx.tech' ]
+// param appSku = 'P0v3'                   // build
+// param logRetentionDays = 90             // build
+param appSku = 'B1'                        // carte 05
+param logRetentionDays = 30                // carte 05
+param budgetAmount = 50                    // carte 05
+param budgetEmails = [ 'christophe@sparkx.tech' ]   // carte 05
 ```
 ```powershell
 git commit -am "carte 05 : moitié prix" && git push && gh run watch
@@ -37,8 +39,8 @@ Prix publics App Service Linux, Suède Centrale, sans remise (prices.azure.com, 
 
 ## Retour à `etat-build`
 
+Remettre les lignes `build`, recommenter celles de la carte, puis :
 ```powershell
-git checkout etat-build -- :/infra/main.bicepparam
-git commit -am "retour etat-build" && git push && gh run watch
+git commit -am "retour carte 05" && git push && gh run watch
 ```
 → Plan revenu en P0v3. Le budget reste en place (mode incrémental) : sans effet.

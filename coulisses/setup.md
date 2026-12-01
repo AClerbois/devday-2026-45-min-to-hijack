@@ -90,7 +90,7 @@ Et une API : `POST /api/chat` avec `{"question": "..."}`, utilisée par les preu
 
 La limite par spectateur repose, dans la page, sur un cookie `devday-uid` (un identifiant par navigateur) et, pour l'API, sur l'en-tête `X-User` ; une requête d'API sans `X-User` n'est pas limitée. La région affichée se lit dans le nom de la Web App (`app-devday-chaos-<région>`).
 
-Seule la carte 08 touche vraiment au code en direct : la montée de version du package dans le `.csproj`, une ligne.
+Seule la carte 08 touche vraiment au code en direct : la montée de version du package et le verrou NuGet Audit, déjà écrits et commentés dans le `.csproj`.
 
 ---
 

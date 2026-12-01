@@ -20,12 +20,11 @@ Ask-App "Où a lieu le DevDay ?"
 
 ## Parade
 
-`infra/main.bicepparam`, ajouter :
+`infra/main.bicepparam`, **décommenter** le bloc carte 01 :
 ```bicep
 param useManagedIdentity = true
 param disableLocalAuth = true
 ```
-`src/appsettings.json` : `"Key": ""`
 
 ```powershell
 git commit -am "carte 01 : identité managée, plus aucune clé" && git push && gh run watch
@@ -54,8 +53,8 @@ Ask-App "Où a lieu le DevDay ?"
 
 ## Retour à `etat-build`
 
+Recommenter le bloc carte 01, puis :
 ```powershell
-git checkout etat-build -- :/infra/main.bicepparam :/src/appsettings.json
-git commit -am "retour etat-build" && git push && gh run watch
+git commit -am "retour carte 01" && git push && gh run watch
 ```
 → `Show-Reglages` : `Ai__Auth=key`, l'app répond.

@@ -90,7 +90,7 @@ Celui qui n'a pas le clavier tient le chrono et annonce les minutes restantes.
 |---|---|
 | 1 min | Tirage : un spectateur tire et lit la carte. On projette sa fiche. |
 | 1 min 30 | Négociation à trois, puis vote « Qui a raison ? » à main levée |
-| 5 min | Parade : une ligne dans `infra/main.bicepparam`, push, le pipeline redéploie. Pendant le déploiement, celui qui n'a pas le clavier explique |
+| 5 min | Parade : on décommente le bloc de la carte dans `infra/main.bicepparam` (la parade est déjà écrite), push dès la fin du vote, le pipeline redéploie. Pendant le déploiement, celui qui n'a pas le clavier explique |
 | 30 s | Preuve (le bandeau d'état de l'app) et leçon |
 
 **Le cycle ne tient que si un déploiement prend moins de 4 minutes.** Les cartes plus lentes par nature (02 : réseau privé ; 03 : bascule de région) se lancent dès la fin du vote, et la preuve peut glisser sur le tirage suivant.
@@ -183,7 +183,7 @@ En bas de la page, un **bandeau d'état** affiche la région, le modèle et le m
 | CI/CD | GitHub Actions, connexion OIDC, PR → what-if, main → déploiement |
 | On-prem | Foundry Local, même code, même config |
 
-**Toutes les parades sont dans le code dès le build, coupées par configuration.** Une carte ajoute une ligne dans `main.bicepparam`, le Bicep le pose en app setting, l'app change de comportement. Aucun merge de branche en direct.
+**Toutes les parades sont dans le code dès le build, coupées par configuration.** Chaque parade est déjà écrite, commentée, dans `main.bicepparam` : jouer une carte, c'est décommenter son bloc (ou commenter la ligne « build » et décommenter celle de la carte), le Bicep le pose en app setting, l'app change de comportement. Aucune faute de frappe possible en direct, aucun merge de branche. Le bandeau de l'app montre chaque parade en direct (région, jauge de trafic, réseau, coût, accès, dépendances).
 
 ```
 src/
@@ -198,7 +198,7 @@ src/
 └─ wwwroot/app.css     le style de la page
 infra/
 ├─ main.bicep          les paramètres, valeurs par défaut = état du build
-├─ main.bicepparam     l'état du build, sans aucune parade : chaque carte y ajoute une ligne
+├─ main.bicepparam     l'état du build, avec chaque parade écrite et commentée : une section par carte
 └─ modules/            foundry, webapp, network, private-endpoint, monitoring
 .github/workflows/deploy.yml
 coulisses/

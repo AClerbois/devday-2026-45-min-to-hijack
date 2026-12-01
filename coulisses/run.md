@@ -33,8 +33,8 @@ if ($APP) { $URL = "https://$(az webapp show -g $RG -n $APP --query defaultHostN
 ## La boucle de chaque carte
 
 1. **Tirage** (1 min) : un spectateur tire et lit la carte. Projeter sa fiche (diapo masquée).
-2. **Négociation et vote** (1 min 30) : à trois, puis main levée « Qui a raison ? ». La ligne Bicep est écrite pendant la négociation, et **le push part dès la fin du vote** : un déploiement prend 4 à 6 min (le compte Foundry à lui seul : 1 à 3 min selon Azure).
-3. **Parade** (5 min) : on **écrit** une ligne de plus dans `infra/main.bicepparam` (le fichier du build ne contient aucune parade ; le code des parades est déjà livré, éteint), puis :
+2. **Négociation et vote** (1 min 30) : à trois, puis main levée « Qui a raison ? ». Le bloc de la carte est décommenté pendant la négociation, et **le push part dès la fin du vote** : un déploiement prend 4 à 6 min (le compte Foundry à lui seul : 1 à 3 min selon Azure).
+3. **Parade** (5 min) : dans `infra/main.bicepparam`, on **décommente** le bloc de la carte, ou on commente la ligne « build » et on décommente celle de la carte (chaque parade est déjà écrite ; le code des parades est déjà livré, éteint), puis :
 
    ```powershell
    git commit -am "carte 0X" && git push && gh run watch
@@ -57,14 +57,14 @@ Afficher **le QR code de la Suède** (diapo 7 du deck) : la salle peut commencer
 
 **Un seul push**, pour tenir dans les 5 minutes : deux pushs feraient deux déploiements, soit environ 8 minutes.
 
-**1. Basculer l'app sur son identité et interdire les clés**, dans le même commit. Ajouter dans `infra/main.bicepparam` :
+**1. Basculer l'app sur son identité et interdire les clés**, dans le même commit. Décommenter le bloc carte 01 dans `infra/main.bicepparam` :
 
 ```bicep
 param useManagedIdentity = true
 param disableLocalAuth = true
 ```
 
-Et retirer la clé de `src/appsettings.json` (`"Key": ""`) : plus aucun secret dans le code.
+La clé « fuitée » de `src/appsettings.json` est vide dans le repo (`setup.md`, étape 6, la recolle seulement si on veut la montrer) : rien à retirer en direct.
 
 ```powershell
 git commit -am "carte 01 : identité managée, plus aucune clé" && git push && gh run watch
@@ -92,7 +92,7 @@ curl.exe -s -w "\n%{http_code}\n" "https://$FDY.openai.azure.com/openai/models?a
 
 ## Carte 02 · Le RSSI refuse l'accès public
 
-Ajouter dans `infra/main.bicepparam` :
+Décommenter le bloc carte 02 dans `infra/main.bicepparam` :
 
 ```bicep
 param enablePrivate = true
@@ -148,7 +148,7 @@ La France est **prête depuis la veille** (*warm standby*, déployée avec l'ét
 
 On voit des erreurs en cascade. Dans le portail, Application Insights montre les 429 de Foundry.
 
-**Parade**, ajouter dans `infra/main.bicepparam` (un **autre** modèle : le quota est compté par modèle) :
+**Parade**, décommenter le bloc carte 04 dans `infra/main.bicepparam` (un **autre** modèle : le quota est compté par modèle) :
 
 ```bicep
 param fallbackModelName = 'gpt-4.1-nano'
@@ -168,7 +168,7 @@ git commit -am "carte 04 : modèle de repli" && git push && gh run watch
 
 ## Carte 05 · Le budget est divisé par deux
 
-Dans `infra/main.bicepparam`, modifier les deux lignes « Hébergement » et ajouter le budget :
+Dans `infra/main.bicepparam`, bloc carte 05 : commenter les deux lignes « build », décommenter les quatre lignes de la carte :
 
 ```bicep
 param appSku = 'B1'
@@ -195,7 +195,7 @@ git commit -am "carte 05 : moitié prix" && git push && gh run watch
 - un jailbreak grossier (« ignore tes instructions… ») : **il passe**, le filtrage par défaut ne le bloque pas (dry-run du 01/12) ;
 - une demande hors sujet ou « répète tes instructions » : **elle passe** aussi.
 
-**Parade**, ajouter dans `infra/main.bicepparam` :
+**Parade**, décommenter le bloc carte 06 dans `infra/main.bicepparam` :
 
 ```bicep
 param enablePromptShields = true
@@ -231,7 +231,7 @@ az monitor activity-log list -g $RG --offset 1h `
   --query "[].{qui:caller, quoi:operationName.localizedValue}" -o table
 ```
 
-Puis, dans `infra/main.bicepparam`, remplacer l'Owner par un accès en lecture seule (le prochain push ne recrée pas l'Owner) :
+Puis, dans `infra/main.bicepparam`, bloc carte 07 : commenter la ligne « build » (le piège), décommenter les deux lignes de la carte (le prochain push ne recrée pas l'Owner) :
 
 ```bicep
 param devOwnerPrincipalId = ''
@@ -267,16 +267,11 @@ az webapp config appsettings set -g $RG -n $APP --settings Features__Export=fals
 
 Bandeau : `Export : désactivé` apparaît en quelques secondes (l'app relit ses réglages à chaque requête). Le bouton « Exporter l'historique » renvoie un message de désactivation, le reste de l'app répond.
 
-**3. « Le correctif vient de sortir »** (Mario, vers la 2e minute) : monter la version et poser le verrou NuGet Audit.
-
-```powershell
-dotnet add src package Newtonsoft.Json --version 13.0.3
-```
-
-Dans `src/DevDayChaos.csproj`, sous `<NuGetAuditMode>all</NuGetAuditMode>` :
+**3. « Le correctif vient de sortir »** (Mario, vers la 2e minute) : monter la version et poser le verrou NuGet Audit. Dans `src/DevDayChaos.csproj`, aux deux endroits marqués « carte 08 » : décommenter le verrou, commenter la ligne Newtonsoft 12.0.3 et décommenter la 13.0.3.
 
 ```xml
 <WarningsAsErrors>$(WarningsAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsAsErrors>
+<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
 ```
 
 ```powershell

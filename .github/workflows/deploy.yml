@@ -1,13 +1,13 @@
 name: deploy
 
 on:
-  # Seulement si l'app, l'infra ou le pipeline changent : un commit de doc ne redéploie rien
+  # Seulement si l'app, l'infra ou CE pipeline changent : ni la doc, ni les autres workflows (WTF) ne redéploient
   push:
     branches: [ main ]
-    paths: [ 'src/**', 'infra/**', '.github/workflows/**' ]
+    paths: [ 'src/**', 'infra/**', '.github/workflows/deploy.yml' ]
   pull_request:
     branches: [ main ]
-    paths: [ 'src/**', 'infra/**', '.github/workflows/**' ]
+    paths: [ 'src/**', 'infra/**', '.github/workflows/deploy.yml' ]
   workflow_dispatch:
     inputs:
       location:
