@@ -19,8 +19,8 @@ var region = 'swedencentral'               // build
 param location = readEnvironmentVariable('AZ_LOCATION', region)
 
 // ---------------------------------------------------------------- carte 04 · quota du modèle épuisé
-// param fallbackModelName = 'gpt-4.1-nano'
-// param fallbackModelVersion = '2025-04-14'
+param fallbackModelName = 'gpt-4.1-nano'
+param fallbackModelVersion = '2025-04-14'
 
 // ---------------------------------------------------------------- carte 05 · le budget est divisé par deux
 param appSku = 'P0v3'                      // build
