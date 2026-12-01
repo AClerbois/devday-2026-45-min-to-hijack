@@ -6,6 +6,7 @@ labels: [automation, sentry, reproduction]
 on:
   issues:
     types: [labeled]
+  bots: ["sentry[bot]"]
 
 if: contains(github.event.issue.labels.*.name, 'needs-reproduction') && contains(github.event.issue.body, 'sentry.io')
 
