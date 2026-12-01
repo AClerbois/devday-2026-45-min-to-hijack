@@ -25,6 +25,7 @@
     <PackageReference Include="Azure.Identity" Version="1.21.0" />
     <PackageReference Include="Azure.Monitor.OpenTelemetry.AspNetCore" Version="1.6.0" />
     <PackageReference Include="Newtonsoft.Json" Version="12.0.3" />
+    <PackageReference Include="Sentry.AspNetCore" Version="7.1.0" />
   </ItemGroup>
 
   <!-- Pipeline : l'empreinte de src/ (git rev-parse HEAD:src), servie par /api/status.

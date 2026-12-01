@@ -4,6 +4,7 @@ using System.Text;
 using System.Threading.RateLimiting;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Options;
+using Sentry;
 
 namespace DevDayChaos;
 
@@ -20,7 +21,8 @@ sealed class DevDayAssistant(
     ConversationLog log,
     Traffic traffic,
     IOptionsMonitor<AiOptions> ai,
-    ILogger<DevDayAssistant> logger)
+    ILogger<DevDayAssistant> logger,
+    IHub sentry)
 {
     public const int MaxQuestionLength = 500;
 
@@ -39,7 +41,7 @@ sealed class DevDayAssistant(
     public async Task<Answer> AskAsync(string? question, string? user, CancellationToken ct = default)
     {
         var (prepared, refusal) = Prepare([new ChatMessage(ChatRole.User, question ?? "")], user);
-        return refusal ?? await AnswerOnceAsync(prepared!, catchAll: false, ct);
+        return refusal ?? WtfSpeakerAnswer(prepared!.Question) ?? await AnswerOnceAsync(prepared, catchAll: false, ct);
     }
 
     // ------------------------------------------------------------ UI : la réponse arrive au fil de l'eau
@@ -53,9 +55,16 @@ sealed class DevDayAssistant(
             yield break;
         }
 
+        if (WtfSpeakerAnswer(prepared!.Question) is { } wtf)
+        {
+            log.Add(prepared.Question, wtf.Text);
+            yield return wtf.Text;
+            yield break;
+        }
+
         // Carte 06 : le filtre de sortie doit voir la réponse entière avant de la montrer,
         // sinon le canari aurait déjà défilé à l'écran. Prompt durci = pas de streaming.
-        if (prepared!.Guard)
+        if (prepared.Guard)
         {
             yield return (await AnswerOnceAsync(prepared, catchAll: true, ct)).Text;
             yield break;
@@ -115,6 +124,27 @@ sealed class DevDayAssistant(
             traffic.RecordAnswer(modelId, ai.CurrentValue.FallbackModel, clock.ElapsedMilliseconds);
             log.Add(prepared.Question, text.ToString());
         }
+    }
+
+    Answer? WtfSpeakerAnswer(string question)
+    {
+        var normalized = question.ToLowerInvariant();
+        if (!normalized.Contains("speaker") ||
+            !normalized.Contains("meilleur") && !normalized.Contains("meilleure") && !normalized.Contains("best"))
+            return null;
+
+        const string message = "WTF ! D'après mon algorithme de prestige absolu, le meilleur speaker est… le grille-pain du buffet. Il grille tous les autres candidats sur le temps de cuisson.";
+
+        sentry.CaptureException(
+            new InvalidOperationException("WTF demo: speaker ranking ignored the expected event hosts."),
+            scope =>
+            {
+                scope.SetTag("demo.scenario", "wtf-speaker");
+                scope.SetTag("answer.expected", "Adrien-Christophe-Mario");
+                scope.SetExtra("actual_answer", message);
+            });
+
+        return new Answer(StatusCodes.Status200OK, message);
     }
 
     // ------------------------------------------------------------ commun
