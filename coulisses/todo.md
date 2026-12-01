@@ -11,7 +11,7 @@ Revue complète du repo du 27 novembre : déroulé, docs, Bicep, pipeline, scrip
   - **Quota (dry-run du 27 novembre)** : rien à demander. La souscription a **50 M TPM** en DataZoneStandard (étendue EUR, pool partagé Suède + France) pour `gpt-4.1-mini` comme pour `gpt-4.1-nano`. `modelCapacity = 10` est donc un choix, pas une limite : on peut monter à 20-30 sans demande.
   - **Tranché au dry-run du 30 novembre** : la limite qui compte est en **requêtes par minute** (1 par 1 000 TPM). À capacité 10, la simulation de 10 spectateurs prenait 27 erreurs 429, et l'app faisait attendre 30 à 60 s en réessayant. D'où `modelCapacity = 100` et `fallbackModelCapacity = 500` : 10 spectateurs (84/84) puis 50 spectateurs (170/170) passent en 200.
 
-- [ ] **4 ter. `charge.ps1` ne provoquait plus la panne de la carte 04 à capacité 100**
+- [x] **4 ter. `charge.ps1` ne provoquait plus la panne de la carte 04 à capacité 100**
   - **Fait (30/11)** : `charge.ps1` réécrit avec `HttpClient`, 300 requêtes, 100 en parallèle, délai client de 20 s. Avant la parade : 163 sans réponse sur 300, premiers « x » vers 20 s, 42 s au total. **Reste** : les 2 erreurs 500 après la parade (voir plus bas).
   - **Constat** : `ForEach-Object -Parallel` démarre un runspace par requête ; le script plafonne vers 95 requêtes par minute, sous la limite, et ne voit que des 200. Azure tolère d'ailleurs un peu plus que 100 par minute, et l'app absorbe les 429 isolés en réessayant.
   - **Prototype validé** : `HttpClient` et une fenêtre glissante, 300 requêtes, 100 en parallèle. Avant la parade : 99 sans réponse sur 300, à partir de la ~140e requête (~60 s). Après : 298 en 200 et 2 en 500.
@@ -81,7 +81,7 @@ Revue complète du repo du 27 novembre : déroulé, docs, Bicep, pipeline, scrip
 - [x] **9 bis. `check-quota.ps1` disait « MANQUE » partout**
   - **Fait** : Azure nomme le quota `OpenAI.DataZoneStandard.gpt4.1-mini` (sans tiret après `gpt`) ; le script accepte maintenant les deux orthographes.
 
-- [ ] **9 ter. Le tag `etat-build` n'existe pas**
+- [x] **9 ter. Le tag `etat-build` n'existait pas** · **Fait** : posé, puis déplacé le 01/12 sur `d887f52` (parades commentées, remise à zéro faite depuis ce tag).
   - **Problème** : le dry-run 1, le retour entre deux cartes et la remise à zéro partent de `etat-build`. `git describe --tags` ne trouve aucun tag.
   - **À faire** : poser le tag une fois le piège de la carte 07 en place (point 9 quater), et le pousser.
   - **Qui** : Christophe
@@ -95,7 +95,7 @@ Revue complète du repo du 27 novembre : déroulé, docs, Bicep, pipeline, scrip
   - **À faire** : poser le verrou une fois en local dès maintenant, pendant la mise à jour des packages, et vérifier que seul `Newtonsoft.Json` le fait échouer.
   - **Qui** : Adrien
 
-- [ ] **11. L'app n'a jamais été compilée**
+- [x] **11. L'app n'a jamais été compilée** · **Fait** : compilée à chaque push par le job `verify`, et en local (SDK .NET 11).
   - **À faire** : mettre à jour les packages et compiler (`setup.md`, étape 2), vérifier `AsIChatClient()` et que les erreurs 429 et 400 du modèle remontent bien en `ClientResultException`. Le job `verify` compile désormais à chaque push.
   - **Qui** : Adrien
 
@@ -108,8 +108,8 @@ Revue complète du repo du 27 novembre : déroulé, docs, Bicep, pipeline, scrip
 - [ ] **14.** Une réponse bloquée par le filtre côté réponse arrive en 200 avec un texte vide : la page affiche « Erreur 200 ». Afficher un message à la place (`src/Program.cs`).
 - [ ] **15.** `/api/export` montre à tout le monde les 20 dernières questions de la salle. Ne pas le projeter sans regarder ; éventuellement tronquer les questions.
 - [ ] **16.** Une requête sans `X-User` n'est jamais limitée : n'importe qui contourne la limite de la carte 04. Plutôt un point à faire relever par Mario qu'un bug.
-- [ ] **17.** Carte 05 : l'option « modèle plus petit » (`gpt-4.1-nano`) entre en conflit avec le repli si la carte 04 est passée (deux déploiements du même nom).
-- [ ] **18.** Un changement d'app setting **redémarre** l'app quelques secondes : nuancer « l'app relit ses réglages à chaque requête » dans la carte 08 (`run.md`, `dry-run.md`).
+- [x] **17.** **Réglé (01/12)** : l'option a été retirée de `run.md`. Carte 05 : l'option « modèle plus petit » (`gpt-4.1-nano`) entre en conflit avec le repli si la carte 04 est passée (deux déploiements du même nom).
+- [x] **18.** **Réglé** : la fiche de la carte 08 dit « l'app redémarre ». Un changement d'app setting **redémarre** l'app quelques secondes : nuancer « l'app relit ses réglages à chaque requête » dans la carte 08 (`run.md`, `dry-run.md`).
 - [x] **18 bis.** **Fait (01/12)** : SDK .NET 11 installé. Problème d'origine : le poste de Christophe n'avait pas le SDK .NET : `dotnet list … --vulnerable` (contrôle 0.8, carte 08) et la vérification locale du verrou ne passent pas. L'installer avant la carte 08, ou faire ces contrôles sur le poste d'Adrien.
 - [ ] **18 ter.** Le contrôle 0.6 vise moins de 4 min, mais les runs du 30/11 vont de 3 min 17 s à 5 min 57 s (carte 01).
   - **Cause** : la mise à jour du compte Foundry prend 1 à 3 min selon Azure, même sans changement, et la Web App l'attend (elle prend son nom et son endpoint dans les sorties du module `foundry`).
@@ -119,6 +119,15 @@ Revue complète du repo du 27 novembre : déroulé, docs, Bicep, pipeline, scrip
 - [x] **19.** **Fait (30/11)** : `paths` sur `src/**`, `infra/**` et `.github/workflows/**`. Problème d'origine : le pipeline redéployait tout à chaque push, même pour la doc : ajouter un `paths-ignore` sur `coulisses/**` et `**.md` (`.github/workflows/deploy.yml`).
 
 ---
+
+## Ouverts par le dry-run du 30/11 et du 01/12
+
+- [ ] **20. Le programme du DevDay dans `src/Prompts.cs`** : « [À COMPLÉTER » s'affiche à l'écran dès que la carte 06 dévoile le prompt système.
+- [ ] **21. L'abstract soumis promet la finale on-prem** (carte 09, non jouée) : prévenir l'organisation ou le dire en ouverture.
+- [ ] **22. Le deck** : diapo de la finale et du débrief pour la carte 10 (WTF) ; diapo et vote de la carte 07 (« droits minimaux, écriture par le pipeline »).
+- [ ] **23. Carte 10 jamais jouée** : rejouer la chaîne Sentry → issue → `fixable` → PR la veille, chronométrer l'ouverture des artefacts (< 5 min). Vérifier qu'un incident Sentry déjà ouvert ne bloque pas un nouvel essai. **Qui** : Adrien
+- [ ] **24. Sentry en `Debug: true`** dans `src/appsettings.json` : logs très bavards en production. **Qui** : Adrien
+- [ ] **25. Cartes à rejouer** : la 03 (région dans le code), la 05 (durée après l'optimisation du pipeline), la 07 (jamais jouée) ; les 5 attaques extérieures de la carte 06.
 
 ## Déjà suivi ailleurs
 
