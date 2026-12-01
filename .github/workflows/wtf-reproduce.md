@@ -26,6 +26,8 @@ tools:
     - "ffmpeg *"
   github:
     toolsets: [default]
+    min-integrity: approved
+    trusted-users: ["sentry[bot]"]
   playwright:
 
 network:
@@ -66,8 +68,8 @@ Buggy answer: a response naming the grille-pain du buffet.
 
 ## Procedure
 
-1. Read the triggering issue, especially the Sentry link, stack trace, environment and tags.
-2. Verify that this is the `wtf-speaker` scenario. If it is not, report a missing-data result and stop.
+1. Read the triggering issue body directly: it already contains the exception type, message and the Sentry link. Do not treat it as filtered or unavailable.
+2. Verify that this is the `wtf-speaker` scenario by matching the title or body against the question and buggy answer below. If it clearly is not this scenario, post one issue comment explaining why and stop — do not call `report_missing_data` for an ordinary scenario mismatch; reserve that tool for a genuine tooling or infrastructure failure.
 3. Build and run the application locally on `http://127.0.0.1:5077`.
 4. Reproduce through the real browser UI:
    - open the home page;
@@ -87,5 +89,7 @@ Buggy answer: a response naming the grille-pain du buffet.
    - the Sentry issue reference.
 9. Add `fixable` only if all of the above succeeded. In that case, remove `needs-reproduction`.
 10. If reproduction fails, explain why in one comment and do not add `fixable`.
+
+Always resolve outcomes — success or failure — with one comment on this issue. Use `report_missing_data` only when a required tool or environment is actually broken, never for a scenario mismatch or a failed reproduction.
 
 Do not modify application code and do not create a pull request.
