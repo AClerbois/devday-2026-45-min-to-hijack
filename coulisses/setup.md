@@ -27,17 +27,19 @@ push sur main ──► GitHub Actions ──► 1. Bicep : Web App + Foundry (+
 
 ## 2. Créer le repo
 
-Le repo doit être **privé** : la carte 01 repose sur une vraie clé commitée volontairement, et un repo public déclencherait le secret scanning de GitHub au push.
+⚠ Le repo est **public** (la carte 10 en dépend). La clé « fuitée » de la carte 01 reste donc **vide** dans `src/appsettings.json` : **ne jamais y recoller une vraie clé** (étape 6), ce serait une vraie fuite. L'app n'en a pas besoin : le Bicep lui donne la clé de sa région.
+
+Le repo existe déjà (`AClerbois/devday-2026-45-min-to-hijack`) : le cloner.
 
 ```powershell
-gh repo create devday-chaos --private --clone
-cd devday-chaos
+gh repo clone AClerbois/devday-2026-45-min-to-hijack
+cd devday-2026-45-min-to-hijack
 ```
 
-Dézipper `devday-chaos-infra.zip` à la racine. On obtient :
+On obtient :
 
 ```
-devday-chaos/
+devday-2026-45-min-to-hijack/
 ├─ README.md                   la session
 ├─ coulisses/                  ce qui ne se projette pas
 │  ├─ README.md                le détail du Bicep et ses pièges
@@ -125,7 +127,7 @@ Il n'existe pas d'API pour demander du quota : la demande se fait dans le portai
 Le pipeline se connecte à Azure par OIDC (credential fédéré) : aucun mot de passe n'est stocké dans GitHub.
 
 ```powershell
-./coulisses/scripts/setup-oidc.ps1 <compte-github>/devday-chaos <id-souscription>
+./coulisses/scripts/setup-oidc.ps1 AClerbois/devday-2026-45-min-to-hijack <id-souscription>
 ```
 
 Le script :
@@ -137,7 +139,7 @@ Le script :
 Créer ensuite l'environnement `demo` (sans reviewer obligatoire, sinon chaque déploiement attend une approbation) :
 
 ```powershell
-gh api -X PUT repos/<compte-github>/devday-chaos/environments/demo
+gh api -X PUT repos/AClerbois/devday-2026-45-min-to-hijack/environments/demo
 ```
 
 ---
@@ -179,7 +181,7 @@ Le nom de la Web App suit la région : les deux URL sont connues d'avance, et ne
 | Suède | `https://app-devday-chaos-swedencentral.azurewebsites.net` | Au build, et jusqu'à la carte 03 |
 | France | `https://app-devday-chaos-francecentral.azurewebsites.net` | Après la carte 03 |
 
-Ils sont **déjà générés** (QR statiques, l'URL est encodée directement, sans serveur tiers) : `coulisses/qr/QR_Suede_swedencentral.png` et `coulisses/qr/QR_France_francecentral.png`. Ils sont aussi dans le deck : Suède sur la diapo 7 (build), France sur la fiche de la carte 03 (diapo 18).
+Ils sont **déjà générés** (QR statiques, l'URL est encodée directement, sans serveur tiers) : `coulisses/QR_Suede_swedencentral.png` et `coulisses/QR_France_francecentral.png`. Ils sont aussi dans le deck : Suède sur la diapo 7 (build), France sur la fiche de la carte 03 (diapo 18).
 
 ---
 
@@ -192,22 +194,13 @@ La session part d'une app volontairement mal configurée. Chaque carte corrige u
 | Clé API dans la config | 01 | Voir ci-dessous |
 | Endpoints publics | 02 | Déjà le cas par défaut (`enablePrivate = false`) |
 | Une seule région active | 03 | Déjà le cas : la France est prête (étape 5) mais personne ne l'utilise |
-| Quota serré, pas de repli | 04 | Déjà le cas (`modelCapacity = 10`, `fallbackModelName = ''`) : assez pour l'usage normal, pas pour `charge.ps1` |
+| Quota serré, pas de repli | 04 | Déjà le cas (`modelCapacity` dans `main.bicep`, pas de `fallbackModelName`) : assez pour l'usage normal, pas pour `charge.ps1` |
 | Plan P0v3, rétention 90 jours, pas de budget | 05 | Déjà le cas |
 | Filtrage par défaut, prompt faible | 06 | Déjà le cas côté infra ; prompt faible dans le code |
 | Owner permanent pour Adrien | 07 | Voir ci-dessous |
 | Package vulnérable dans l'app | 08 | Déjà planté : `Newtonsoft.Json 12.0.3` (CVE-2024-21907), utilisé par l'export |
 
-**Clé API (carte 01)** :
-
-```powershell
-$FDY = az cognitiveservices account list -g rg-devday-2026-devsecops-talk-swedencentral --query "[0].name" -o tsv
-az cognitiveservices account keys list -g rg-devday-2026-devsecops-talk-swedencentral -n $FDY --query key1 -o tsv
-```
-
-Coller la clé dans `src/appsettings.json`, champ `Ai:Key`, et commiter : c'est la clé « fuitée » de la carte 01.
-
-L'app n'en dépend pas : en mode clé, le Bicep lui pose la clé du Foundry de sa région (`Ai__Key`). Après une remise à zéro, la clé commitée devient une clé morte ; la recoller est facultatif, seulement pour que la « fuite » montre une vraie clé.
+**Clé API (carte 01)** : **ne rien commiter**. Le repo est public : `Ai:Key` reste vide dans `src/appsettings.json`. Le piège est déjà posé par le Bicep (l'app en mode clé, `Auth : clé API` au bandeau), et la fuite se montre avec `Ask-Fuite` de `carte1.md`, qui lit la clé dans Azure au moment de la carte.
 
 **Owner permanent (carte 07)** :
 

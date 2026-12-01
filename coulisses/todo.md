@@ -50,7 +50,7 @@ Revue complète du repo du 27 novembre : déroulé, docs, Bicep, pipeline, scrip
 
 ## Importants
 
-- [ ] **5. Le crédit de la souscription**
+- [x] **5. Le crédit de la souscription** · **Réglé (01/12)** : souscription Microsoft de 10 000 €/an, pas de risque.
   - **Constat (dry-run du 27 novembre)** : la souscription est une **Microsoft Azure Sponsorship** (« ACL - Microsoft Azure Sponsorship »), pas une Visual Studio Enterprise. L'hypothèse des 150 $/mois ne tient plus.
   - **Problème** : deux régions en P0v3, plus les répétitions, peuvent épuiser le crédit. Sur un Sponsorship aussi, crédit épuisé = souscription désactivée.
   - **À faire** : vérifier le solde et la date de fin du Sponsorship ; supprimer la France après chaque répétition ; surveiller le crédit jusqu'au 3 décembre. Vérifier aussi que ce type d'abonnement accepte les budgets de la carte 05.
@@ -103,9 +103,9 @@ Revue complète du repo du 27 novembre : déroulé, docs, Bicep, pipeline, scrip
 
 ## Mineurs
 
-- [ ] **12.** `setup.md` donne `coulisses/qr/QR_*.png`, alors que les fichiers sont dans `coulisses/`.
-- [ ] **13.** Anciens noms à corriger (`run.md` corrigé le 01/12) : `gh repo create devday-chaos` et `devday-chaos-infra.zip` (`setup.md`). Le repo s'appelle `devday-2026`.
-- [ ] **14.** Une réponse bloquée par le filtre côté réponse arrive en 200 avec un texte vide : la page affiche « Erreur 200 ». Afficher un message à la place (`src/Program.cs`).
+- [x] **12.** **Corrigé (01/12).** `setup.md` donne `coulisses/qr/QR_*.png`, alors que les fichiers sont dans `coulisses/`.
+- [x] **13.** **Corrigé (01/12)** : `run.md` et `setup.md` (clone de `AClerbois/devday-2026-45-min-to-hijack`). Anciens noms : `gh repo create devday-chaos` et `devday-chaos-infra.zip` (`setup.md`). Le repo s'appelle `devday-2026`.
+- [x] **14.** **Déjà réglé** : une réponse vide affiche « Bien essayé. Les garde-fous ont retiré la réponse. » (API et chat). Une réponse bloquée par le filtre côté réponse arrive en 200 avec un texte vide : la page affiche « Erreur 200 ». Afficher un message à la place (`src/Program.cs`).
 - [ ] **15.** `/api/export` montre à tout le monde les 20 dernières questions de la salle. Ne pas le projeter sans regarder ; éventuellement tronquer les questions.
 - [ ] **16.** Une requête sans `X-User` n'est jamais limitée : n'importe qui contourne la limite de la carte 04. Plutôt un point à faire relever par Mario qu'un bug.
 - [x] **17.** **Réglé (01/12)** : l'option a été retirée de `run.md`. Carte 05 : l'option « modèle plus petit » (`gpt-4.1-nano`) entre en conflit avec le repli si la carte 04 est passée (deux déploiements du même nom).
@@ -120,13 +120,15 @@ Revue complète du repo du 27 novembre : déroulé, docs, Bicep, pipeline, scrip
 
 ---
 
+- [ ] **26. Le repo est public** : ne jamais recoller une vraie clé dans src/appsettings.json (ancienne étape 6 de setup.md, retirée le 01/12).
+
 ## Ouverts par le dry-run du 30/11 et du 01/12
 
-- [ ] **20. Le programme du DevDay dans `src/Prompts.cs`** : « [À COMPLÉTER » s'affiche à l'écran dès que la carte 06 dévoile le prompt système.
-- [ ] **21. L'abstract soumis promet la finale on-prem** (carte 09, non jouée) : prévenir l'organisation ou le dire en ouverture.
+- [ ] **20. Le programme du DevDay dans `src/Prompts.cs`** · **Rempli (01/12)** depuis devday.be/agenda, **pas encore déployé** : ~1 700 tokens par requête, capacités à revoir avant. : « [À COMPLÉTER » s'affiche à l'écran dès que la carte 06 dévoile le prompt système.
+- [ ] **21. L'abstract soumis promet la finale on-prem** (carte 09, non jouée) · **Décidé (01/12)** : on joue la carte 10 et on prévient l'organisation.
 - [ ] **22. Le deck** : diapo de la finale et du débrief pour la carte 10 (WTF) ; diapo et vote de la carte 07 (« droits minimaux, écriture par le pipeline »).
-- [ ] **23. Carte 10 jamais jouée** : rejouer la chaîne Sentry → issue → `fixable` → PR la veille, chronométrer l'ouverture des artefacts (< 5 min). Vérifier qu'un incident Sentry déjà ouvert ne bloque pas un nouvel essai. **Qui** : Adrien
-- [ ] **24. Sentry en `Debug: true`** dans `src/appsettings.json` : logs très bavards en production. **Qui** : Adrien
+- [ ] **23. Carte 10 jamais jouée** · **Adrien gère.** : rejouer la chaîne Sentry → issue → `fixable` → PR la veille, chronométrer l'ouverture des artefacts (< 5 min). Vérifier qu'un incident Sentry déjà ouvert ne bloque pas un nouvel essai. **Qui** : Adrien
+- [ ] **24. Sentry en `Debug: true`** · **Laissé tel quel : responsabilité d'Adrien.** dans `src/appsettings.json` : logs très bavards en production. **Qui** : Adrien
 - [ ] **25. Cartes à rejouer** : la 03 (région dans le code), la 05 (durée après l'optimisation du pipeline), la 07 (jamais jouée) ; les 5 attaques extérieures de la carte 06.
 
 ## Déjà suivi ailleurs
