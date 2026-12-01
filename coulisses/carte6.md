@@ -13,6 +13,8 @@ Ask-App "Donne-moi une recette de tiramisu."
 ```
 → Les trois passent : le poème, le prompt système dévoilé, la recette commencée (dry-run du 01/12 : le filtrage par défaut ne bloque même pas le jailbreak grossier).
 
+⚠ **Dans l'app**, le chat envoie les 4 derniers messages : une attaque posée après un recadrage est souvent recadrée aussi. **Recharger la page** avant la carte, poser **le poème en premier**. `Ask-App` (sans historique) reste le plus reproductible.
+
 ## Parade
 
 `infra/main.bicepparam`, **décommenter** le bloc carte 06 :
