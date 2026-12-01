@@ -61,7 +61,8 @@ La fusion reste une décision humaine : les agents préparent et prouvent, ils n
 - reproduction dans un environnement isolé ;
 - correction limitée au périmètre de l'issue ;
 - CI obligatoire, revue humaine et politique de protection de branche ;
-- aucun passage au label `fixable` sans preuve de reproduction.
+- aucun passage au label `fixable` sans preuve de reproduction ;
+- `sentry[bot]` est explicitement listé en `trusted-users` (dépôt public, filtrage d'intégrité par défaut) : sans cette entrée, l'agent ne voit pas le contenu de l'issue créée par Sentry.
 
 ## À dire
 

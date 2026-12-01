@@ -24,6 +24,8 @@ tools:
     - "dotnet *"
   github:
     toolsets: [default]
+    min-integrity: approved
+    trusted-users: ["sentry[bot]"]
 
 network:
   allowed:
@@ -69,3 +71,5 @@ The correction must preserve normal assistant behavior and the Sentry integratio
    - never merges automatically;
    - never changes unrelated scenario cards or demonstration behavior.
 7. If the evidence is insufficient or the requested fix would exceed the issue scope, post one blocking comment instead of creating a PR.
+
+Resolve outcomes with a comment on this issue or a pull request — never with `report_missing_data` for an ordinary scope or evidence gap.
