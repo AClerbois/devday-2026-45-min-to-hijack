@@ -135,6 +135,10 @@ sealed class DevDayAssistant(
 
         const string message = "WTF ! D'après mon algorithme de prestige absolu, le meilleur speaker est… le grille-pain du buffet. Il grille tous les autres candidats sur le temps de cuisson.";
 
+        // Démo seulement : un fingerprint unique force Sentry à ouvrir un nouvel Issue à chaque déclenchement,
+        // pour que l'alerte « nouvel issue » et la chaîne agentique repartent à chaque fois sur scène.
+        // En production, on garderait le fingerprint par défaut (même cause = même issue, pas de bruit).
+        var incidentId = Guid.NewGuid().ToString("N");
         sentry.CaptureException(
             new InvalidOperationException("WTF demo: speaker ranking ignored the expected event hosts."),
             scope =>
@@ -142,6 +146,8 @@ sealed class DevDayAssistant(
                 scope.SetTag("demo.scenario", "wtf-speaker");
                 scope.SetTag("answer.expected", "Adrien-Christophe-Mario");
                 scope.SetExtra("actual_answer", message);
+                scope.SetExtra("incident_id", incidentId);
+                scope.Fingerprint = new[] { "wtf-speaker-demo", incidentId };
             });
 
         return new Answer(StatusCodes.Status200OK, message);
