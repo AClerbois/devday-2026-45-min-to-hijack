@@ -91,6 +91,12 @@
         if (s.RateLimit) yield return ("Limite", "5 / min", "on");
         if (s.PromptGuard) yield return ("Prompt", "durci", "on");
         if (!s.Export) yield return ("Export", "désactivé", "on");
+
+        // Carte 08 : ce que l'app fait réellement tourner. Rouge tant que la version vulnérable est chargée.
+        var d = s.Dependencies;
+        if (d.Vulnerable) yield return ("Dépendances", $"Newtonsoft.Json {d.Newtonsoft} · {AppStatus.DependencyStatus.Cve} (high)", "danger");
+        else if (d.AuditLock) yield return ("Dépendances", "aucune vulnérabilité connue · build bloqué si vulnérable", "on saving");
+        else yield return ("Dépendances", $"Newtonsoft.Json {d.Newtonsoft} · à jour", "on");
     }
 
     // Rafraîchi toutes les 3 s une fois la page interactive : la jauge vit en direct

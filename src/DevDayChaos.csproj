@@ -35,4 +35,9 @@
     <AssemblyMetadata Include="CodeVersion" Value="$(CodeVersion)" />
   </ItemGroup>
 
+  <!-- Carte 08 : le bandeau affiche si le verrou NuGet Audit est posé (vulnérabilité = build en échec) -->
+  <ItemGroup>
+    <AssemblyMetadata Include="NuGetAuditLock" Value="$(WarningsAsErrors.Contains('NU1903'))" />
+  </ItemGroup>
+
 </Project>

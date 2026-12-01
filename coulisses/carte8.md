@@ -12,7 +12,7 @@ Avant tout : `$URL` → la région en cours (bloc de variables de `run.md` recha
 dotnet list src package --vulnerable --include-transitive
 Select-String -Path src/*.cs -Pattern "Newtonsoft"
 ```
-→ `Newtonsoft.Json 12.0.3`, High. Utilisé par `Export.cs`.
+→ `Newtonsoft.Json 12.0.3`, High. Utilisé par `Export.cs`. Bandeau, en rouge : **Dépendances : Newtonsoft.Json 12.0.3 · CVE-2024-21907 (high)**.
 
 ## 2. Mitigation, sans déploiement
 
@@ -40,7 +40,7 @@ git commit -am "carte 08 : correctif + build bloqué si vulnérable" && git push
 ```powershell
 dotnet list src package --vulnerable
 ```
-→ Aucun package vulnérable. Bandeau : plus de « Export : désactivé ». L'export marche.
+→ Aucun package vulnérable, l'export marche. Bandeau, en vert : **Dépendances : aucune vulnérabilité connue · build bloqué si vulnérable** (la version lue est celle que l'app a réellement chargée), plus de « Export : désactivé ».
 
 ## À dire
 

@@ -327,10 +327,32 @@ sealed record AppStatus(
     DevDayChaos.Traffic.Snapshot? Load = null)
 {
     // L'empreinte de src/ gravée au build par le pipeline : il compare avant de redéployer le code
-    public string Version { get; } = typeof(AppStatus).Assembly
+    public string Version { get; } = Metadata("CodeVersion") ?? "dev";
+
+    // Carte 08 : la version de Newtonsoft.Json réellement chargée par l'app, pas celle qu'on croit avoir
+    public DependencyStatus Dependencies { get; } = DependencyStatus.Read();
+
+    static string? Metadata(string key) => typeof(AppStatus).Assembly
         .GetCustomAttributes(typeof(System.Reflection.AssemblyMetadataAttribute), false)
         .OfType<System.Reflection.AssemblyMetadataAttribute>()
-        .FirstOrDefault(a => a.Key == "CodeVersion")?.Value ?? "dev";
+        .FirstOrDefault(a => a.Key == key)?.Value;
+
+    public sealed record DependencyStatus(string Newtonsoft, bool Vulnerable, bool AuditLock)
+    {
+        // CVE-2024-21907 (GHSA-5crp-9r3c-p9vr) : Newtonsoft.Json avant 13.0.1
+        public const string Cve = "CVE-2024-21907";
+
+        public static DependencyStatus Read()
+        {
+            var assembly = typeof(Newtonsoft.Json.JsonConvert).Assembly;
+            var info = System.Reflection.CustomAttributeExtensions
+                .GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>(assembly)?.InformationalVersion;
+            var text = (info ?? assembly.GetName().Version?.ToString() ?? "?").Split('+')[0];
+            var vulnerable = System.Version.TryParse(text, out var v) && v < new System.Version(13, 0, 1);
+            var locked = string.Equals(Metadata("NuGetAuditLock"), "true", StringComparison.OrdinalIgnoreCase);
+            return new DependencyStatus(text, vulnerable, locked);
+        }
+    }
 
     // Carte 05 : prix publics App Service Linux, Suède Centrale, sans remise (prices.azure.com, relevés le 30/11/2026, 730 h/mois)
     public const string BuildPlan = "P0v3";
