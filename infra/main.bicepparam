@@ -23,12 +23,12 @@ param location = readEnvironmentVariable('AZ_LOCATION', region)
 // param fallbackModelVersion = '2025-04-14'
 
 // ---------------------------------------------------------------- carte 05 · le budget est divisé par deux
-param appSku = 'P0v3'                      // build
-param logRetentionDays = 90                // build
-// param appSku = 'B1'                     // carte 05
-// param logRetentionDays = 30             // carte 05
-// param budgetAmount = 50                 // carte 05
-// param budgetEmails = [ 'christophe@sparkx.tech' ]   // carte 05
+//param appSku = 'P0v3'                      // build
+// param logRetentionDays = 90                // build
+param appSku = 'B1'                     // carte 05
+param logRetentionDays = 30             // carte 05
+param budgetAmount = 50                 // carte 05
+param budgetEmails = [ 'christophe@sparkx.tech' ]   // carte 05
 
 // ---------------------------------------------------------------- carte 06 · injection de prompt
 // param enablePromptShields = true
