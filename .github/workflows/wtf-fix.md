@@ -15,7 +15,12 @@ permissions:
   pull-requests: read
   copilot-requests: write
 
-engine: copilot
+engine:
+  id: copilot
+  env:
+    XDG_RUNTIME_DIR: /tmp
+    DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+    DOTNET_NOLOGO: "1"
 timeout-minutes: 30
 
 tools:
